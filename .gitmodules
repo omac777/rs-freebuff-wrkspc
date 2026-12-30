@@ -1,0 +1,3 @@
+[submodule "rs-freebuff"]
+	path = rs-freebuff
+	url = https://github.com/omac777/rs-freebuff.git

@@ -1,0 +1,7 @@
+# Reference clone of the upstream Freebuff sources; not part of this repo.
+/freebuff-src/
+
+# Build output and coverage artefacts.
+/target/
+*.profraw
+*.profdata
