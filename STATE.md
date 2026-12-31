@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 51,118 lines in `rs-freebuff/src`.
+- Rust code size: 51,972 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -339,13 +339,26 @@ root and push that too. End commit messages with the Codebuff footer.
   helper. `FileTreeContext` carries `token_callers`; `read_files` output adds
   `referencedBy` when callers exist.
 
+- Full agent loop host (`src/reqwest_model.rs`, `src/async_http.rs`,
+  `src/agent_session.rs`, `src/main.rs`, `src/client_tools.rs`):
+  `ModelStreamSource` and `StepModel` are async. `AsyncHttpClient` gained
+  `open_agent_stream` and `AsyncAgentStreamSource`, which decodes live SSE
+  bytes into text, reasoning, tool-input, and tool-call chunks for
+  `process_stream`. `ReqwestStepModel` builds the chat request from each
+  template-expanded `AgentStreamRequest`. `AgentSession` loads the agent
+  template and project context, wires `ToolExecutor` with file context,
+  agent registry, and the terminal client-tool handler, runs
+  `call_main_prompt` through `LoopMainPromptRunner`. `TerminalClientToolHandler`
+  answers `ask_user` from stdin and reports `browser_logs` unavailable.
+  `main.rs` `run_agent` no longer downloads or launches the original binary;
+  it logs in, creates an `AgentSession`, and runs a line-based prompt loop.
+
 ## Next slices
-1. Full agent step loop and main prompt. Replace the launcher call in
-   `main.rs` `run_agent`. Attach the client answer path for `ask_user` and
-   apply `parse_raw_tool_call`, `cap_tool_result`, and `bound_tool_result`.
-2. Local file context and project tree for the system prompt.
-3. TUI and slash commands.
-4. Session admission, model catalog and picker, MCP, hooks, skills,
+1. Local file context and project tree extras for the system prompt (knowledge
+   files, git changes, system info, skills, local/bundled agent templates, and
+   `find_files` runtime wiring).
+2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
+3. Session admission, model catalog and picker, MCP, hooks, skills,
    subagents, history and resume, telemetry and ads.
 
 ## Reference
