@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 41,900 lines in `rs-freebuff/src`.
+- Rust code size: 43,077 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -202,6 +202,17 @@ root and push that too. End commit messages with the Codebuff footer.
   plugs in through `StepModel`; `n > 1` uses `prompt_n`. Not yet wired here:
   credit accounting from stream usage, context-usage receipts, cache-debug and
   trace hooks, and the base3 root step reminder TTL exception.
+- Step loop (`src/loop_agent_steps.rs`): `loop_agent_steps` resolves the agent
+  template, adds project-profile and task-check tools, builds system and
+  instructions prompts and tools (custom, skills, agent tools), prepares the
+  user prompt, instructions, and image-capped history, runs the step loop with
+  compaction triggers and hooks, programmatic step hook, output-schema retry,
+  completion check, deadline reminders, ledger start/step/finish, steering
+  drain, and no-progress stop, then returns the agent output. Gaps: summary
+  and mechanical compaction live behind `LoopCompactor`; programmatic agents
+  (`handleSteps`) live behind `ProgrammaticStepRunner` (no JS engine by
+  design); turn-review, task-check, and project-profile background requests
+  run after the loop in the caller; cache-debug and trace hooks are not wired.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
