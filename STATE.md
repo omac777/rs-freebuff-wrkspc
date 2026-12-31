@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 10)
+Updated: 2026-12-31 (latest 11)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 59,410 lines in `rs-freebuff/src`.
+- Rust code size: 60,209 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -423,10 +423,20 @@ root and push that too. End commit messages with the Codebuff footer.
   instruction prompts are stored as extracted constants in
   `src/subagent_handle_steps.rs`.
 
+- Server model catalog (`src/model_catalog.rs`, `src/lib.rs`): ported the
+  catalog wire types, validation, protocol headers and paths, device signature
+  payload, reasoning-effort vocabulary, labels, rank, clamp, BYOK/ChatGPT
+  ladders, FNV-1a legacy model digests, listable rows, legacy id and compiled
+  id lookups, the `base3-free-catalog` root builder, and the catalog-mode
+  `CatalogModelDirectory` (row lookup, efforts, availability, premium, plan
+  lock, badges, context window, selection resolution, withdrawn message,
+  handle lookup).
+
 ## Next slices
-1. Local `.agents` agent templates (TypeScript loading is not portable without
-   a JS runtime; port any Rust-native replacement), native base2 `handleSteps`
-   execution, model picker/catalog selection, and custom tool handlers.
+1. Compiled Freebuff model list and fallback directory, the catalog fetch and
+   refresh controller, local `.agents` agent templates (TypeScript loading is
+   not portable without a JS runtime; port any Rust-native replacement), native
+   base2 `handleSteps` execution, and custom tool handlers.
 2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
 3. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
