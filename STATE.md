@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 13)
+Updated: 2026-12-31 (latest 14)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 61,756 lines in `rs-freebuff/src`.
+- Rust code size: 63,063 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -450,10 +450,23 @@ root and push that too. End commit messages with the Codebuff footer.
   `forgetRegistration`.
 
 ## Next slices
-1. Compiled Freebuff model list and fallback directory, catalog apply/selection
-   rules, local `.agents` agent templates (TypeScript loading is not portable
-   without a JS runtime; port any Rust-native replacement), native base2
-   `handleSteps` execution, and custom tool handlers.
+- Compiled Freebuff model list (`src/compiled_models.rs`, `src/lib.rs`): ported
+  the 21 supported rows (all fields: display name, tagline and tooltip,
+  availability, warning, data-use, premium, multimodal, reasoning effort and
+  ladders, new/experimental, promotional and leaving-soon pills, unavailable
+  fallback, supersedes notice) and the 13-row picker order; context-window
+  map; paused, retired, limited-offer, limited-tier plan-only/withdrawn,
+  pro-only, US-or-paid, and plan-metered id lists; suffix-tolerant id
+  matching; availability, premium, effort, default-effort, clamp with the
+  DeepSeek medium-to-high rule, supersedes, plan-required and label helpers;
+  access-tier catalog and selection resolution; withdrawn and retired
+  messages; and `CompiledModelDirectory` mirroring the compiled branch of the
+  CLI model directory.
+
+1. Catalog apply/selection rules, model store and picker wiring, local
+   `.agents` agent templates (TypeScript loading is not portable without a JS
+   runtime; port any Rust-native replacement), native base2 `handleSteps`
+   execution, and custom tool handlers.
 2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
 3. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
