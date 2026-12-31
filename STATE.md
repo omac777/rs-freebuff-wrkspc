@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 36,633 lines in `rs-freebuff/src`.
+- Rust code size: 37,395 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -160,6 +160,12 @@ root and push that too. End commit messages with the Codebuff footer.
   history, parent system prompt, parent tool definitions, and context-pruner
   event suppression. `execute_subagent` emits start/finish events and tracks
   child run ids. The step loop plugs in through the `SubagentLoop` trait.
+- Response stream (`src/process_stream.rs`): `process_stream` reads chunks from
+  a `ModelStreamSource`, splits think tags with `ThinkTagStream`, parses XML
+  tool calls, runs tools through `execute_tool_call`, enforces the 100
+  tool-call and 8 follow-up caps, turns non-recovery errors into
+  `TOOL_CALL_ERROR` notes, adds recovery notes or fails at the streak limit,
+  emits display events, and writes the finished turn into message history.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
