@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 4)
+Updated: 2026-12-31 (latest 5)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 52,917 lines in `rs-freebuff/src`.
+- Rust code size: 53,856 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -366,10 +366,21 @@ root and push that too. End commit messages with the Codebuff footer.
   (`LocalRequestFilesClient`), wired into `AgentSession` with the loaded
   skills and `ProjectFileContext`.
 
+- Git identity and MCP config (`src/git_identity.rs`, `src/mcp_config.rs`,
+  `src/reqwest_model.rs`, `src/agent_session.rs`, `src/file_context.rs`):
+  added the `git_identity` metadata builder/parser and cached local git
+  reads, the `repo_snapshot` aggregate projection, and wired
+  `trace_session_id`, `repo_snapshot`, and `git_identity` into model request
+  metadata. Added the `mcp.json` loader (stdio/remote validation, `$VAR`
+  environment resolution, default project/parent/home directories, later
+  directories override earlier ones). `ReqwestStepModel` now carries session
+  metadata into every request.
+
 ## Next slices
 1. Local and bundled agent templates (`.agents` TypeScript agent loading or a
-   Rust-native replacement; bundled base2/base3 roots), custom tools, MCP
-   config loading, and git identity metadata.
+   Rust-native replacement; bundled base2/base3 roots), an MCP JSON-RPC client
+   (tools/list and tools/call), custom tool handlers, and local agent
+   `mcp.json` merging.
 2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
 3. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
