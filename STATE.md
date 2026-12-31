@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 23)
+Updated: 2026-12-31 (latest 24)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 68538 lines in `rs-freebuff/src`.
+- Rust code size: 69344 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -540,6 +540,14 @@ root and push that too. End commit messages with the Codebuff footer.
   rules, server reset-time preference with Pacific midnight fallback, and
   the reset countdown formatter. This closes the premium reset timezone
   fallback gap.
+
+- Hours display and chat admission (`src/freebuff_hours.rs`,
+  `src/freebuff_admission.rs`, `src/lib.rs`): ported the Freebucks hours
+  display helpers (units, clocks, usage, price and multiplier labels,
+  sessions-left label, shortfall line); ported privacy-signal formatting,
+  admission notices, failure-status mapping, turn and queue predicates, the
+  chat picker and admission state machine, wake-session key, landing
+  session synthesis, and the admission pricing decision step.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
