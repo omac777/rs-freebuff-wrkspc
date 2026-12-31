@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 34,887 lines in `rs-freebuff/src`.
+- Rust code size: 35,441 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -146,6 +146,12 @@ root and push that too. End commit messages with the Codebuff footer.
   reasoning options in provider options, and provider routing options
   (`prompt_agent_stream.rs`). Template accessors gained `maxOutputTokens`,
   `reasoningOptions`, and `providerOptions`.
+- Tool executor: schema validation of native tool input, the tool-name gate,
+  `spawn_agents` pre-validation before streaming, direct agent alias transform,
+  event emission (tool call, result, error), result capping and context
+  bounding, and missing replacement field summaries (`tools/tool_executor.rs`,
+  `tools/call.rs`). `WebToolContext::disabled()` gives an offline context.
+  `render_ui` Gravity link resolution is still pending.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
