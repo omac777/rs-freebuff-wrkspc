@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 9)
+Updated: 2026-12-31 (latest 10)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 57,422 lines in `rs-freebuff/src`.
+- Rust code size: 59,410 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -416,12 +416,17 @@ root and push that too. End commit messages with the Codebuff footer.
   CLI bundle), `researcher-docs`, and `createProjectsSubagent`. All are
   registered in `bundled_agent_templates`.
 
+- Remaining bundled subagent templates (`src/bundled_subagents.rs`,
+  `src/subagent_handle_steps.rs`, `src/lib.rs`): added `context-pruner`,
+  `librarian`, `browser-use` (with the `chrome-devtools` MCP server),
+  `tmux-cli`, and `tmux-cli-fable`. The long generator sources and system and
+  instruction prompts are stored as extracted constants in
+  `src/subagent_handle_steps.rs`.
+
 ## Next slices
-1. Remaining bundled subagent templates (`context-pruner`, `librarian`,
-   `browser-use`, `tmux-cli`, `tmux-cli-fable`), local `.agents` agent templates
-   (TypeScript loading is not portable without a JS runtime; port any
-   Rust-native replacement), native base2 `handleSteps` execution, model
-   picker/catalog selection, and custom tool handlers.
+1. Local `.agents` agent templates (TypeScript loading is not portable without
+   a JS runtime; port any Rust-native replacement), native base2 `handleSteps`
+   execution, model picker/catalog selection, and custom tool handlers.
 2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
 3. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
