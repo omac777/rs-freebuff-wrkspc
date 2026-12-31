@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 22)
+Updated: 2026-12-31 (latest 23)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 68369 lines in `rs-freebuff/src`.
+- Rust code size: 68538 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -534,6 +534,12 @@ root and push that too. End commit messages with the Codebuff footer.
   fingerprint and 2-minute expiry, owner-only 0600 files, live session
   records, process liveness check, scoped forget, crashed-session recovery
   with atomic claim and dead-record cleanup.
+
+- Premium reset time and countdown (`src/freebuff_premium_reset.rs`,
+  `src/lib.rs`): added native America/Los_Angeles day bounds with US DST
+  rules, server reset-time preference with Pacific midnight fallback, and
+  the reset countdown formatter. This closes the premium reset timezone
+  fallback gap.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
