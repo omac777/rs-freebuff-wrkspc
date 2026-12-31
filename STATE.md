@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 32,265 lines in `rs-freebuff/src`.
+- Rust code size: 33,034 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -119,6 +119,13 @@ root and push that too. End commit messages with the Codebuff footer.
   image caps (`tool_images.rs`), simplified tool results (`tool_results.rs`),
   context token calibration (`context_token_count.rs`), and message expiry /
   steering / cause helpers. `README.md` records the upstream reference hash.
+- Spawn support: compact IDs (`compact_id.rs`), error value formatting
+  (`format_value.rs`), a small JSON Schema validator (`json_schema.rs`), the
+  native tool-name list (`tools::NATIVE_TOOL_NAMES`), and subagent spawn logic
+  (`tools/spawn_agent_utils.rs`: root-only refusal, spawnable matching,
+  template validation, input validation, child state creation). Agent state
+  now keeps run IDs, ancestor and child run IDs, subagents, system prompt, and
+  tool definitions.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
