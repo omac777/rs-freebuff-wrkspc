@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 50,011 lines in `rs-freebuff/src`.
+- Rust code size: 50,793 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -324,8 +324,17 @@ root and push that too. End commit messages with the Codebuff footer.
   keeps the no-client error message. Unit tests cover input, response schema,
   and both handlers.
 
+- Symbol index (`src/code_map.rs`): tree-sitter parsing for TypeScript, TSX,
+  JavaScript/JSX, Python, Java, C#, C++, Rust, Ruby, and Go with the reference
+  tag queries. Includes language extension lookup, parse byte/file limits with
+  env overrides, parse cache interface and cache version hash, source reader
+  override, identifier and call extraction, file token scoring, cross-file
+  caller map, external-call score boost, and async `get_file_token_scores`.
+  Tree-sitter crates and query files added.
+
 ## Next slices
-1. Symbol index (project code-map / tree-sitter parsing) for `fileTokenScores`.
+1. Wire symbol scores and `token_callers` into run creation and `read_files`
+   `referencedBy`.
 2. Full agent step loop and main prompt. Replace the launcher call in
    `main.rs` `run_agent`. Attach the client answer path for `ask_user` and
    apply `parse_raw_tool_call`, `cap_tool_result`, and `bound_tool_result`.
