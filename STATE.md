@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 20)
+Updated: 2026-12-31 (latest 21)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 67624 lines in `rs-freebuff/src`.
+- Rust code size: 68000 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -519,6 +519,15 @@ root and push that too. End commit messages with the Codebuff footer.
   process ancestry lookup, system zone, machine facts, descriptor
   formatting and cached header); ported Freebucks timezone reporting rules
   and header map; wired timezone headers into the session HTTP call.
+
+- Session response helpers (`src/freebuff_session_response.rs`,
+  `src/freebuff_session_pools.rs`, `src/lib.rs`): added session field
+  accessors (Freebucks with price changes, access tier, free windows,
+  subscription info and usage, rate limits, referral, GLM promo, limited
+  model offers), quiet daily-meter and billing-hidden rules, compact active
+  session merge, live-slot check, gate-code table and lookup. Extended the
+  Freebucks and rate-limit shapes with quiet meter, upgrade hidden, period
+  and reset fields.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
