@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 48,489 lines in `rs-freebuff/src`.
+- Rust code size: 48,470 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -283,6 +283,11 @@ root and push that too. End commit messages with the Codebuff footer.
   proxy, timeout, resume, progress, and error rules. Existing sync functions
   are wrappers around a dedicated Tokio runtime. `login.rs` adds
   `generate_login_url_async` and `poll_login_status_async` (Tokio sleep).
+- Login is async-only: `generate_login_url`, `poll_login_status`, and
+  `run_plain_login` are async; the duplicate sync versions and `post_json`
+  sync wrapper are removed. `normal_login` runs login and poll work as Tokio
+  tasks and `run_normal_login` is async. `main.rs` has a temporary top-level
+  `run_on_runtime` bridge for these two CLI paths.
 - All direct `ureq` use is removed; the crate dependency is gone.
   `doctor_network.rs` (`read_clock_skew_async`, `probe_endpoint_async`),
   `tools/read_url.rs` (`read_url_with_async`), and `agent_registry.rs`
