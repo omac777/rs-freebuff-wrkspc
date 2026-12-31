@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 6)
+Updated: 2026-12-31 (latest 7)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 55,130 lines in `rs-freebuff/src`.
+- Rust code size: 55,777 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -387,10 +387,22 @@ root and push that too. End commit messages with the Codebuff footer.
   tool calls by exposed name, and `AgentSession` now loads template
   `mcpServers` tools and passes their definitions and bindings.
 
+- Bundled base3 CLI roots (`src/bundled_agents.rs`, `src/agent_session.rs`):
+  ported `createBase3`, `createBase3CliRoot`, the base3 compaction policy,
+  agent messages/checks guidance, lean-context guidance, batching guidance,
+  turn-ending reminders, provider options, model suffix matching, and all 20
+  bundled `base3-free-*` CLI roots with their display names and tools. The CLI
+  default agent is now `base3-free-deepseek-flash` (DeepSeek V4.1 Flash), with
+  `agent_id_for_model` mapping every supported Freebuff model to its root.
+  Local `mcp.json` servers are loaded during session setup and merged into
+  bundled `base*` roots. Bundled roots are registered as local templates so
+  session startup no longer needs a remote `base` template fetch.
+
 ## Next slices
-1. Local and bundled agent templates (`.agents` TypeScript agent loading or a
-   Rust-native replacement; bundled base2/base3 roots), local agent template
-   merging with `mcp.json`, and custom tool handlers.
+1. Local `.agents` agent templates (TypeScript loading is not portable without
+   a JS runtime; port any Rust-native replacement), remaining bundled base2 and
+   subagent templates, model picker/catalog selection, and custom tool
+   handlers.
 2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
 3. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
