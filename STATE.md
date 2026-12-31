@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 47,935 lines in `rs-freebuff/src`.
+- Rust code size: 48,197 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -264,6 +264,16 @@ root and push that too. End commit messages with the Codebuff footer.
   cooldown cache; BYOK OpenRouter header and provider options beyond
   `build_chat_request` are not wired yet; tests compiled only (no live HTTP
   test run).
+- Async summaries: `SummaryStream` and `SummaryStreamFactory` now use
+  `#[async_trait(?Send)]`; `generate_conversation_summary` and
+  `summarize_and_log` are async. `src/async_http.rs` adds
+  `ReqwestSummaryStreamFactory` implementing the summary factory over
+  `/api/v1/chat/completions` with `stream_options.include_usage`, summary
+  metadata, and SSE text decoding. `async-trait` dependency added. Test added
+  for async generation with a fake stream. Gaps: the conversation summary
+  store `start` still runs synchronously (background tasks are not spawned
+  yet); summary request body does not yet merge template provider options or
+  reasoning effort; other HTTP tools/login/download remain sync.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
