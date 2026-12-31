@@ -449,7 +449,6 @@ root and push that too. End commit messages with the Codebuff footer.
   headers, single key load, registration retry cooldowns, persistence, and
   `forgetRegistration`.
 
-## Next slices
 - Compiled Freebuff model list (`src/compiled_models.rs`, `src/lib.rs`): ported
   the 21 supported rows (all fields: display name, tagline and tooltip,
   availability, warning, data-use, premium, multimodal, reasoning effort and
@@ -463,6 +462,16 @@ root and push that too. End commit messages with the Codebuff footer.
   messages; and `CompiledModelDirectory` mirroring the compiled branch of the
   CLI model directory.
 
+- Model presets and picker navigation (`src/freebuff_model_presets.rs`,
+  `src/freebuff_model_navigation.rs`, `src/lib.rs`): ported the
+  Efficient/Balanced/Powerful preset ladder for full and limited access,
+  one-model thinking levels, free-row and catalog-key detection, recommended
+  row handling, thinking-level hints, matching a model and effort to a
+  preset, and chat-mode Balanced override; ported cyclic next-model selection,
+  key-to-direction mapping for arrows and tab sequences, and the chat picker
+  hint line.
+
+## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
    `.agents` agent templates (TypeScript loading is not portable without a JS
    runtime; port any Rust-native replacement), native base2 `handleSteps`
