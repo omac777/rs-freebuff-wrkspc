@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 19)
+Updated: 2026-12-31 (latest 20)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 66716 lines in `rs-freebuff/src`.
+- Rust code size: 67624 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -511,6 +511,14 @@ root and push that too. End commit messages with the Codebuff footer.
   catalog-stale refresh and retry, and device-key forget on unknown-key
   errors. Client environment descriptor and timezone header inputs are passed
   in options.
+
+- Client environment and timezone headers (`src/client_environment.rs`,
+  `src/freebucks_timezone.rs`, `src/freebuff_session_wire.rs`,
+  `src/lib.rs`): ported the terminal environment descriptor (terminal
+  program, process, proxy, cloud IDE, container and virtualization buckets,
+  process ancestry lookup, system zone, machine facts, descriptor
+  formatting and cached header); ported Freebucks timezone reporting rules
+  and header map; wired timezone headers into the session HTTP call.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
