@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 45,511 lines in `rs-freebuff/src`.
+- Rust code size: 46,788 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -228,6 +228,19 @@ root and push that too. End commit messages with the Codebuff footer.
   todos), and `compactHistoryNow` with the shrink check and abandon callback.
   Gap: telemetry logging (`Context compaction completed` event) stays in the
   caller; the logger argument is not part of the Rust params.
+- Structured conversation summaries (`src/conversation_summary.rs`,
+  `src/compaction_summary.rs`): full port of `conversation-summary.ts` and
+  `compaction-summary.ts`. Includes summary idle/threshold/target policies,
+  manual compaction worth check, due and mid-turn band checks, idle-return
+  detection, FNV-1a message fingerprints, summary anchor matching, summary
+  message build and apply with optional keep and personal tail, reply
+  extraction with translated headings, generation through the
+  `SummaryStreamFactory` / `SummaryStream` traits, summary error kinds, the
+  LRU conversation summary store, `summarizeAndLog` with outcome logging and
+  refusal rethrow, `untilAborted`, and low-effort reasoning options.
+  Gaps: the store's `start` runs its closure inline (no background promise);
+  stream requests use the injected factory because there is no async client
+  layer in this crate yet.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
