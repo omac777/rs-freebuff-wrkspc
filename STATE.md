@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 47,579 lines in `rs-freebuff/src`.
+- Rust code size: 47,935 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -252,6 +252,18 @@ root and push that too. End commit messages with the Codebuff footer.
   no JS engine, so `handleSteps` generators are native `StepGenerator` types;
   validation messages are simpler than zod's; `addAgentStep` and logger are
   the `on_step` / `on_log` callbacks.
+- Async HTTP transport (`src/async_http.rs`): `reqwest` + `tokio` client for
+  `/api/v1/chat/completions`. Reuses `build_chat_request` and the new
+  incremental `ChatStreamAssembler` in `agent_stream.rs`. Sends bearer auth,
+  user agent, SSE gzip recovery header, acting user header; optional gzip
+  request bodies with a plain retry on `Invalid JSON in request body`; async
+  byte-stream reading; real cancellation through `AsyncCancel`; optional idle
+  and connect timeouts. Deps added: `reqwest`, `tokio`, `futures-util`,
+  `bytes`. Gaps: other sync HTTP callers (background summary stream factory,
+  web tools, login/download) are not switched to async yet; no gzip refusal
+  cooldown cache; BYOK OpenRouter header and provider options beyond
+  `build_chat_request` are not wired yet; tests compiled only (no live HTTP
+  test run).
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
