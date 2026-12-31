@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 33,034 lines in `rs-freebuff/src`.
+- Rust code size: 33,876 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -126,6 +126,11 @@ root and push that too. End commit messages with the Codebuff footer.
   template validation, input validation, child state creation). Agent state
   now keeps run IDs, ancestor and child run IDs, subagents, system prompt, and
   tool definitions.
+- Stream and JSON repair: incremental think-tag stream classifier with
+  implicit-open hold and head-thought release (`think_tag_stream.rs`), tool
+  JSON repairs and tool-name aliases (`repair_tool_json.rs`), and custom tool
+  input repairs (`repair_custom_tool_input.rs`). History leak detection now
+  only checks the message head, like the reference.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
