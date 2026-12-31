@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 15)
+Updated: 2026-12-31 (latest 16)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 63594 lines in `rs-freebuff/src`.
+- Rust code size: 64810 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -470,6 +470,17 @@ root and push that too. End commit messages with the Codebuff footer.
   preset, and chat-mode Balanced override; ported cyclic next-model selection,
   key-to-direction mapping for arrows and tab sequences, and the chat picker
   hint line.
+
+- Settings, model store and catalog store (`src/settings.rs`,
+  `src/freebuff_catalog_store.rs`, `src/freebuff_model_store.rs`,
+  `src/lib.rs`): ported the settings file loader with the full validation
+  allowlist, config-dir resolution with `FREEBUFF_CONFIG_DIR`, the one-time
+  saved default migration, model and catalog-key preference persistence and
+  effort maps, first-prompt and Freebucks intro flags, and display-ad
+  settings. Added the unified compiled/catalog model directory, catalog row
+  picker options, catalog store with unopened-row filtering, and the model
+  store with selection resolution, explicit-pick persistence, and effort
+  re-checking. `CatalogModelDirectory` now keeps its `now` value.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
