@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 24)
+Updated: 2026-12-31 (latest 25)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 69344 lines in `rs-freebuff/src`.
+- Rust code size: 69938 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -548,6 +548,15 @@ root and push that too. End commit messages with the Codebuff footer.
   admission notices, failure-status mapping, turn and queue predicates, the
   chat picker and admission state machine, wake-session key, landing
   session synthesis, and the admission pricing decision step.
+
+- Session store and poll backoff (`src/freebuff_poll_backoff.rs`,
+  `src/freebuff_session_store.rs`, `src/lib.rs`): added failure backoff
+  with jitter and Retry-After, active poll cadence, per-status next poll
+  delay; added the session store state machine (session and refund state,
+  pending admission, keep-slot flags, release target selection and
+  completion, refund receipt handling), live instance lookup, superseded,
+  country-blocked and ended transforms, model-selection reconciliation, and
+  refusal carry helpers.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
