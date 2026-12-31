@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-30
+Updated: 2026-12-30 (later)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -29,6 +29,13 @@ Push `rs-freebuff` first. Then commit the submodule pointer in the workspace
 root and push that too. End commit messages with the Codebuff footer.
 
 ## Done
+- Local tool registry (`src/tools/`): tool definitions and input repair, plus
+  `read_files`, `list_directory`, `glob`, `code_search`, `write_file`,
+  `str_replace`, `apply_patch`, `run_terminal_command`, and
+  `run_file_change_hooks`. Includes env-file policy, image reads, project
+  ignore rules and walk, read windows and budgets, fuzzy replace with hints,
+  Codex-style patch parser, ripgrep flags and output formatting, background
+  command logs, and timeout handling.
 - CLI argument handling and install, launcher, update, and login modules.
 - URL handling, redirects, HTTP policy, checksums, downloads, archives.
 - Config, metadata, release, crash, and deferred update modules.
@@ -40,13 +47,11 @@ root and push that too. End commit messages with the Codebuff footer.
   tool-call accumulation, turn result. This is the provider layer only.
 
 ## Next slices
-1. Full local tool handlers and their parameter schemas. Start with
-   `read_files`, `list_directory`, `glob`, `code_search`, `find_files`,
-   `write_file`, `str_replace`, `apply_patch`, `run_terminal_command`,
-   and `run_file_change_hooks`.
+1. `find_files` handler and the remaining tool handlers (web search, read_url,
+   read_docs, spawn_agents, skills, set_output, write_todos, and the rest).
 2. Full agent step loop and main prompt. Replace the launcher call in
    `main.rs` `run_agent`.
-3. Local file context and project tree.
+3. Local file context and project tree for the system prompt.
 4. TUI and slash commands.
 5. Session admission, model catalog and picker, MCP, hooks, skills,
    subagents, history and resume, telemetry and ads.
