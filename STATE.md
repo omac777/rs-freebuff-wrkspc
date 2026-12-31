@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 50,793 lines in `rs-freebuff/src`.
+- Rust code size: 51,118 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -332,15 +332,20 @@ root and push that too. End commit messages with the Codebuff footer.
   caller map, external-call score boost, and async `get_file_token_scores`.
   Tree-sitter crates and query files added.
 
+- Symbol index wiring (`src/file_context.rs`, `src/tools/files.rs`,
+  `src/free_agents.rs`): `build_file_tree`, `compute_project_index_from_files`,
+  async `build_discovered_project_index` and `build_project_file_context`,
+  `ProjectFileContext::apply_project_index`, and the base3 skip-symbol-index
+  helper. `FileTreeContext` carries `token_callers`; `read_files` output adds
+  `referencedBy` when callers exist.
+
 ## Next slices
-1. Wire symbol scores and `token_callers` into run creation and `read_files`
-   `referencedBy`.
-2. Full agent step loop and main prompt. Replace the launcher call in
+1. Full agent step loop and main prompt. Replace the launcher call in
    `main.rs` `run_agent`. Attach the client answer path for `ask_user` and
    apply `parse_raw_tool_call`, `cap_tool_result`, and `bound_tool_result`.
-3. Local file context and project tree for the system prompt.
-4. TUI and slash commands.
-5. Session admission, model catalog and picker, MCP, hooks, skills,
+2. Local file context and project tree for the system prompt.
+3. TUI and slash commands.
+4. Session admission, model catalog and picker, MCP, hooks, skills,
    subagents, history and resume, telemetry and ads.
 
 ## Reference
