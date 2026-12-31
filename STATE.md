@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-30 (latest 3)
+Updated: 2026-12-31 (latest 4)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
