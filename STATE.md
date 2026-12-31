@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 38,424 lines in `rs-freebuff/src`.
+- Rust code size: 38,962 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -179,6 +179,12 @@ root and push that too. End commit messages with the Codebuff footer.
   (credits reset, extra tool results, prompt-error, start/finish chunks,
   prompt-response), and session state JSON. The step loop connects through the
   `MainPromptLoop` trait.
+- Compaction policy (`src/compaction.rs`): post-ceiling, compacted-context
+  ceiling and worthwhileness checks, over-budget and overflow-refusal
+  messages, model context budgets (Kimi 250k, DeepSeek Flash 375k, else 400k),
+  and compaction follow-up windows (open, measure, close log entry).
+  Note: `nudges.rs`, `messages.rs`, and `tool_images.rs` already carry the
+  reference nudge, steering/message, and user-image cap helpers.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
