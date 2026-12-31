@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-30 (latest 2)
+Updated: 2026-12-30 (latest 3)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 29,014 lines in `rs-freebuff/src`.
+- Rust code size: 30,051 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -101,6 +101,15 @@ root and push that too. End commit messages with the Codebuff footer.
   cache, and remote registry fetch with retries and template shape checks
   (`src/agent_registry.rs`). `lookup_agent_info` handler and definition
   (`src/tools/lookup.rs`).
+- Prompt layer: `ProjectFileContext` with git changes, system info, knowledge
+  files, token callers, agent templates, and skills (`src/file_context.rs`);
+  file tree/system info/git changes prompts, search system prompt, and
+  `/init`/`/export`/`/compact` prompts (`src/system_prompt.rs`); placeholder
+  formatting (`formatPrompt`), agent system/instructions/step prompts,
+  spawnable-agent lists, full spawnable-agent specs, agent tool names, and
+  output schema guidance (`src/prompt_format.rs`). Message helpers gained
+  steering frame/unwrap, user-message parsing, XML wrappers, `escapeString`,
+  and user message content building. Agent state keeps `steps_remaining`.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
@@ -109,8 +118,6 @@ root and push that too. End commit messages with the Codebuff footer.
 2. Full agent step loop and main prompt. Replace the launcher call in
    `main.rs` `run_agent`. Attach the client answer path for `ask_user` and
    apply `parse_raw_tool_call`, `cap_tool_result`, and `bound_tool_result`.
-2. Full agent step loop and main prompt. Replace the launcher call in
-   `main.rs` `run_agent`.
 3. Local file context and project tree for the system prompt.
 4. TUI and slash commands.
 5. Session admission, model catalog and picker, MCP, hooks, skills,
