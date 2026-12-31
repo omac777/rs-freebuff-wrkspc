@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 34,496 lines in `rs-freebuff/src`.
+- Rust code size: 34,887 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -140,6 +140,12 @@ root and push that too. End commit messages with the Codebuff footer.
   tool definitions, `build_tool_set` with tool-name filtering and the
   no-attribution terminal description (`tools/mod.rs`), and agent tool input
   schema plus `build_agent_tool_set` (`prompt_format.rs`).
+- Model stream request assembly: recovery tags, caps, and recovery streak
+  detection (`stream_parser.rs`); `get_agent_stream_from_template` builds
+  stream request parameters from a template, with the output token ceiling,
+  reasoning options in provider options, and provider routing options
+  (`prompt_agent_stream.rs`). Template accessors gained `maxOutputTokens`,
+  `reasoningOptions`, and `providerOptions`.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
