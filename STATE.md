@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 49,477 lines in `rs-freebuff/src`.
+- Rust code size: 50,011 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -316,9 +316,16 @@ root and push that too. End commit messages with the Codebuff footer.
 - `spawn_agents`/`spawn_agent_inline` handler dispatch is wired with the spawn
   runtime and tests.
 
+- Client tool bridge (`src/client_tools.rs`): `ClientToolCall`,
+  `ClientToolCallHandler`, `browser_logs` definition/handler, and `ask_user`
+  forwarding through the same bridge. Validates browser log input and
+  `BrowserResponseSchema` output. `ToolExecutor::with_client_tool_handler`
+  routes both tools when a client handler is attached; without one, `ask_user`
+  keeps the no-client error message. Unit tests cover input, response schema,
+  and both handlers.
+
 ## Next slices
-1. Remaining tool handler: `browser_logs` and a client tool-call bridge.
-   Symbol index (project code-map / tree-sitter parsing) for `fileTokenScores`.
+1. Symbol index (project code-map / tree-sitter parsing) for `fileTokenScores`.
 2. Full agent step loop and main prompt. Replace the launcher call in
    `main.rs` `run_agent`. Attach the client answer path for `ask_user` and
    apply `parse_raw_tool_call`, `cap_tool_result`, and `bound_tool_result`.
