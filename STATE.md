@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 46,788 lines in `rs-freebuff/src`.
+- Rust code size: 47,579 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -241,6 +241,17 @@ root and push that too. End commit messages with the Codebuff footer.
   Gaps: the store's `start` runs its closure inline (no background promise);
   stream requests use the injected factory because there is no async client
   layer in this crate yet.
+- Programmatic step driver (`src/run_programmatic_step.rs`): port of
+  `run-programmatic-step.ts`. Includes generator registry per run, STEP_ALL
+  mode, yield validation (`STEP`, `STEP_ALL`, `STEP_TEXT`, `GENERATE_N`, tool
+  calls with optional `includeToolCall`), tool execution through
+  `execute_tool_call` with history updates and nested event parent IDs,
+  `STEP_TEXT` segment execution, step records, error handling that appends
+  the error message and sets `output.error`, public agent state view, cleanup
+  of generator/STEP_ALL/proposed content, and cache clearing. Gaps: there is
+  no JS engine, so `handleSteps` generators are native `StepGenerator` types;
+  validation messages are simpler than zod's; `addAgentStep` and logger are
+  the `on_step` / `on_log` callbacks.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
