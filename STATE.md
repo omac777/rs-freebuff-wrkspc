@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 35,741 lines in `rs-freebuff/src`.
+- Rust code size: 36,633 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -154,6 +154,12 @@ root and push that too. End commit messages with the Codebuff footer.
   `render_ui` Gravity links resolve through their stored `gravity_index`
   result (`tools/gravity_index_cta.rs`), stamping the tracked URL, search id,
   and service name/description before the call event is sent.
+- Spawn handlers (`tools/spawn_agents.rs`): `spawn_agents` with the 6-per-call
+  cap, live subagent caps and Projects buckets, per-agent validation reports,
+  parallel-run shape and credits aggregation; `spawn_agent_inline` with shared
+  history, parent system prompt, parent tool definitions, and context-pruner
+  event suppression. `execute_subagent` emits start/finish events and tracks
+  child run ids. The step loop plugs in through the `SubagentLoop` trait.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
