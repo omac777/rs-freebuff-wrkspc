@@ -286,8 +286,8 @@ root and push that too. End commit messages with the Codebuff footer.
 - All direct `ureq` use is removed; the crate dependency is gone.
   `doctor_network.rs` (`read_clock_skew_async`, `probe_endpoint_async`),
   `tools/read_url.rs` (`read_url_with_async`), and `agent_registry.rs`
-  registry fetch use `reqwest`. `api_stream_request_async` is async but the
-  sync wrapper buffers the whole body. Existing sync entry points remain
+  registry fetch use `reqwest`. `agent_stream::stream_turn` is now async and calls async
+  `download::api_stream_request`; the sync streaming wrapper is gone. Existing sync entry points remain
   wrappers on a dedicated Tokio runtime; they must not be called from inside
   a Tokio runtime. CLI/TUI paths still call sync wrappers and sync
   `run_normal_login`; `tools/web_api.rs` and `tools/read_url.rs` tool call
