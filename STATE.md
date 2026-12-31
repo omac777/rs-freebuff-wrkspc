@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 48,482 lines in `rs-freebuff/src`.
+- Rust code size: 48,489 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -283,10 +283,15 @@ root and push that too. End commit messages with the Codebuff footer.
   proxy, timeout, resume, progress, and error rules. Existing sync functions
   are wrappers around a dedicated Tokio runtime. `login.rs` adds
   `generate_login_url_async` and `poll_login_status_async` (Tokio sleep).
-  Gaps: `api_stream_request`, `doctor_network.rs`, `tools/read_url.rs`, and
-  `agent_registry.rs` still use ureq; sync wrappers must not be called from
-  inside a Tokio runtime (they block on a separate runtime); CLI/TUI paths
-  still call the sync login/download wrappers and the sync `run_normal_login`.
+- All direct `ureq` use is removed; the crate dependency is gone.
+  `doctor_network.rs` (`read_clock_skew_async`, `probe_endpoint_async`),
+  `tools/read_url.rs` (`read_url_with_async`), and `agent_registry.rs`
+  registry fetch use `reqwest`. `api_stream_request_async` is async but the
+  sync wrapper buffers the whole body. Existing sync entry points remain
+  wrappers on a dedicated Tokio runtime; they must not be called from inside
+  a Tokio runtime. CLI/TUI paths still call sync wrappers and sync
+  `run_normal_login`; `tools/web_api.rs` and `tools/read_url.rs` tool call
+  paths still use the sync wrappers.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
