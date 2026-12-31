@@ -43,12 +43,26 @@ root and push that too. End commit messages with the Codebuff footer.
   logs, processes, git, disk, memory, inotify, synced folders, Rosetta.
 - `/import`: scan formats, fingerprints, local sinks, keyring secrets,
   account skill and instruction sync.
+- Session and control tool handlers (`src/agent_state.rs`,
+  `src/tools/session.rs`): agent state with message history, output,
+  subgoals, and stored cut tool outputs; tool-output cap and
+  `read_tool_output` paging; definitions and execution for `ask_user`,
+  `end_turn`, `set_output`, `write_todos` with todo-list dedup, `create_plan`,
+  `think_deeply`, `suggest_followups`, `report_task_check`,
+  `report_project_profile`, `set_messages`, `add_message`, `add_subgoal`,
+  `update_subgoal`, `task_completed`, `read_tool_output`, `render_ui`.
+  `ToolExecutor::execute_with_state` runs local and session tools together.
+  `ask_user` validation is done; its client answer handler still needs the
+  client layer.
 - `agent_stream`: chat-completions request, SSE decoder, event assembly,
   tool-call accumulation, turn result. This is the provider layer only.
 
 ## Next slices
 1. `find_files` handler and the remaining tool handlers (web search, read_url,
-   read_docs, spawn_agents, skills, set_output, write_todos, and the rest).
+   read_docs, spawn_agents, skills, etc.) plus the tool-call parser with
+   stringified input, bare-string repair, and truncated JSON guard.
+2. Full agent step loop and main prompt. Replace the launcher call in
+   `main.rs` `run_agent`. Attach the client answer path for `ask_user`.
 2. Full agent step loop and main prompt. Replace the launcher call in
    `main.rs` `run_agent`.
 3. Local file context and project tree for the system prompt.
