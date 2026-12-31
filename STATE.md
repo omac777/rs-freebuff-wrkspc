@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 30,051 lines in `rs-freebuff/src`.
+- Rust code size: 32,265 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -109,7 +109,16 @@ root and push that too. End commit messages with the Codebuff footer.
   spawnable-agent lists, full spawnable-agent specs, agent tool names, and
   output schema guidance (`src/prompt_format.rs`). Message helpers gained
   steering frame/unwrap, user-message parsing, XML wrappers, `escapeString`,
-  and user message content building. Agent state keeps `steps_remaining`.
+  and user message content building. Agent state keeps `steps_remaining`,
+  `context_token_count`, and a structured `ContextTokenBaseline`.
+- Step-loop utilities: stream XML tool-call parser (`stream_xml_parser.rs`),
+  text tool-call parser (`parse_tool_calls_text.rs`), truncated-write guard
+  (`truncated_write_guard.rs`), to-do loop guard (`todo_loop.rs`), rejected
+  edit loop guard (`file_edit_loop.rs`), no-progress turn detector
+  (`turn_progress.rs`), turn-end nudges and reminders (`nudges.rs`), tool/user
+  image caps (`tool_images.rs`), simplified tool results (`tool_results.rs`),
+  context token calibration (`context_token_count.rs`), and message expiry /
+  steering / cause helpers. `README.md` records the upstream reference hash.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
@@ -125,6 +134,9 @@ root and push that too. End commit messages with the Codebuff footer.
 
 ## Reference
 Upstream TypeScript sources are in `freebuff-src/freebuff` (not committed).
+Reference commit: `557551eebfd37cf835771e5cf392fe6c9bed65ed` (2026-12-30,
+"Sync public snapshot from freebuff-private"). The same hash is recorded in
+`rs-freebuff/README.md`. Update both when the snapshot changes.
 Tool code: `packages/agent-runtime/src/tools/`, `sdk/src/tools/`,
 `common/src/tools/params/tool/`. Loop: `packages/agent-runtime/src/`.
 TUI: `cli/src/`.
