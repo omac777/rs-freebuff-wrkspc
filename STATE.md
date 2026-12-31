@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 11)
+Updated: 2026-12-31 (latest 12)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 60,209 lines in `rs-freebuff/src`.
+- Rust code size: 61,035 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -432,11 +432,20 @@ root and push that too. End commit messages with the Codebuff footer.
   lock, badges, context window, selection resolution, withdrawn message,
   handle lookup).
 
+- Catalog fetch and controller (`src/catalog_fetch.rs`,
+  `src/terminal_safe_text.rs`, `src/lib.rs`): ported terminal-safe text
+  sanitizing (escape sequences, controls, invisible Unicode, JSON strings),
+  `fetchFreebuffModelCatalog` over `reqwest` with protocol and client headers,
+  timeout, status classification, sanitize then parse, stale error detection,
+  and an actor-based catalog refresh controller with idempotent `load`,
+  shared in-flight `refresh`, `refreshAfterStale` with cooldown, viewer
+  change refetch, refresh schedule clamping, error backoff, and dispose.
+
 ## Next slices
-1. Compiled Freebuff model list and fallback directory, the catalog fetch and
-   refresh controller, local `.agents` agent templates (TypeScript loading is
-   not portable without a JS runtime; port any Rust-native replacement), native
-   base2 `handleSteps` execution, and custom tool handlers.
+1. Compiled Freebuff model list and fallback directory, catalog apply/selection
+   rules, device key signing, local `.agents` agent templates (TypeScript
+   loading is not portable without a JS runtime; port any Rust-native
+   replacement), native base2 `handleSteps` execution, and custom tool handlers.
 2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
 3. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
