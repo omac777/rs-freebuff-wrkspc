@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 37,395 lines in `rs-freebuff/src`.
+- Rust code size: 37,557 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -166,6 +166,10 @@ root and push that too. End commit messages with the Codebuff footer.
   tool-call and 8 follow-up caps, turns non-recovery errors into
   `TOOL_CALL_ERROR` notes, adds recovery notes or fails at the streak limit,
   emits display events, and writes the finished turn into message history.
+- Spawn dispatch wired into `ToolExecutor`: `with_spawn_runtime(runner, event_sink)`
+  and `with_root_only_spawning` let `execute_with_context` route `spawn_agents`
+  and `spawn_agent_inline` through the handlers, building parent system prompt,
+  parent function tools, and pushing lifecycle events into the shared sink.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
