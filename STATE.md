@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 18)
+Updated: 2026-12-31 (latest 19)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 66294 lines in `rs-freebuff/src`.
+- Rust code size: 66716 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -501,6 +501,16 @@ root and push that too. End commit messages with the Codebuff footer.
   endpoint, network-error and unreachable-message helpers; extended the
   Freebucks shape with the daily window, spend-without-asking and untimed
   model ids.
+
+- Session HTTP wire (`src/freebuff_session_wire.rs`, `src/lib.rs`):
+  ported the session request flow over `reqwest`: auth and client headers,
+  multi-session and CLI attempt headers, catalog protocol and fetch headers,
+  model header using catalog handles, wallet spend header, device signature
+  headers, the DELETE attempt suffix, typed 403/409/429 status bodies,
+  sanitized JSON responses, sanitized errors with Retry-After parsing, one
+  catalog-stale refresh and retry, and device-key forget on unknown-key
+  errors. Client environment descriptor and timezone header inputs are passed
+  in options.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
