@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 48,470 lines in `rs-freebuff/src`.
+- Rust code size: 48,362 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -283,6 +283,16 @@ root and push that too. End commit messages with the Codebuff footer.
   proxy, timeout, resume, progress, and error rules. Existing sync functions
   are wrappers around a dedicated Tokio runtime. `login.rs` adds
   `generate_login_url_async` and `poll_login_status_async` (Tokio sleep).
+- Release, install, update, doctor, and launcher network paths are async:
+  `fetch_registry_release`, `resolve_binary_checksums`, `stage_binary`,
+  `download_attempt`, `ensure_binary_ready`, `handle_exit`, `check_for_updates`,
+  `build_report`, `network_findings`, `read_clock_skew`, and `probe_endpoint`.
+  Update checks use Tokio tasks; download/retry waits use Tokio sleep. Sync
+  `get_text` and `download_file` wrappers are removed. `run_agent`,
+  `run_login_cli`, and `run_doctor_cli` are async and called through the
+  top-level `run_on_runtime` bridge. Remaining sync wrappers in `download.rs`:
+  `api_json_request`, `web_api_post`, and `block_on`; remaining sync HTTP
+  callers: setup-import account endpoints, web API tools, and `read_url`.
 - Login is async-only: `generate_login_url`, `poll_login_status`, and
   `run_plain_login` are async; the duplicate sync versions and `post_json`
   sync wrapper are removed. `normal_login` runs login and poll work as Tokio
