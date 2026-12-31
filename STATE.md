@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 38,962 lines in `rs-freebuff/src`.
+- Rust code size: 41,065 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -185,6 +185,14 @@ root and push that too. End commit messages with the Codebuff footer.
   and compaction follow-up windows (open, measure, close log entry).
   Note: `nudges.rs`, `messages.rs`, and `tool_images.rs` already carry the
   reference nudge, steering/message, and user-image cap helpers.
+- Turn-level modules: `free_agents.rs` (root agent ids and predicates),
+  `turn_kpis.rs` (turn tallies, KPIs, task-check constants/parsing/sampling),
+  `task_check.rs` (`check_task`), `turn_review.rs` (prompts, reply parsing,
+  `review_turn`), `project_profile.rs` (request, parsing, report run),
+  `mcp.rs` (exposed names, allowlists, tool data loading), `cache_debug.rs`
+  (snapshots, enrichment, provider body normalization), and
+  `model_request.rs` (background request stream traits). Background requests
+  use the injected `ModelRequestFactory`; timeouts are not enforced yet.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
