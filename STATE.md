@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 8)
+Updated: 2026-12-31 (latest 9)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 56,548 lines in `rs-freebuff/src`.
+- Rust code size: 57,422 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -408,11 +408,20 @@ root and push that too. End commit messages with the Codebuff footer.
   stored as generator source for template parity, but no native programmatic
   runner executes its context-pruner spawn yet.
 
+- Bundled subagent templates (`src/bundled_subagents.rs`, `src/lib.rs`,
+  `src/bundled_agents.rs`): ported the file-explorer templates (`file-picker`,
+  `file-lister`, `code-searcher`, `directory-lister`, `glob-matcher`), `basher`,
+  all 21 per-model `code-reviewer-*` templates, `thinker-gemini`,
+  `thinker-with-files-gemini`, `researcher-web` (Gemini Flash Lite, matching the
+  CLI bundle), `researcher-docs`, and `createProjectsSubagent`. All are
+  registered in `bundled_agent_templates`.
+
 ## Next slices
-1. Local `.agents` agent templates (TypeScript loading is not portable without
-   a JS runtime; port any Rust-native replacement), bundled subagent templates,
-   native base2 `handleSteps` execution, model picker/catalog selection, and
-   custom tool handlers.
+1. Remaining bundled subagent templates (`context-pruner`, `librarian`,
+   `browser-use`, `tmux-cli`, `tmux-cli-fable`), local `.agents` agent templates
+   (TypeScript loading is not portable without a JS runtime; port any
+   Rust-native replacement), native base2 `handleSteps` execution, model
+   picker/catalog selection, and custom tool handlers.
 2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
 3. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
