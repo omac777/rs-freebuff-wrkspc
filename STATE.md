@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 5)
+Updated: 2026-12-31 (latest 6)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 53,856 lines in `rs-freebuff/src`.
+- Rust code size: 55,130 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -376,11 +376,21 @@ root and push that too. End commit messages with the Codebuff footer.
   directories override earlier ones). `ReqwestStepModel` now carries session
   metadata into every request.
 
+- MCP runtime (`src/mcp_client.rs`, `src/tools/mod.rs`,
+  `src/agent_session.rs`, `Cargo.toml`): added a JSON-RPC MCP client for
+  stdio, streamable HTTP, and legacy SSE servers with initialize,
+  `tools/list` pagination (200 tools, 20 pages), `tools/call`, content
+  mapping (text stays text, image/audio are media, binary resources are
+  descriptive text), connection and list caching, URL normalization, and
+  environment substitution. `McpRuntime` loads template MCP server tools with
+  allowlists and exposed-name collision handling. `ToolExecutor` executes MCP
+  tool calls by exposed name, and `AgentSession` now loads template
+  `mcpServers` tools and passes their definitions and bindings.
+
 ## Next slices
 1. Local and bundled agent templates (`.agents` TypeScript agent loading or a
-   Rust-native replacement; bundled base2/base3 roots), an MCP JSON-RPC client
-   (tools/list and tools/call), custom tool handlers, and local agent
-   `mcp.json` merging.
+   Rust-native replacement; bundled base2/base3 roots), local agent template
+   merging with `mcp.json`, and custom tool handlers.
 2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
 3. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
