@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 34,139 lines in `rs-freebuff/src`.
+- Rust code size: 34,496 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -135,6 +135,11 @@ root and push that too. End commit messages with the Codebuff footer.
   stream parser (`tool_stream_parser.rs`): extracts XML tool calls from text,
   flushes consolidated text before tool calls, forwards native tool call
   chunks, and flushes buffered text on end or abort.
+- Tool set assembly: tool input stream preview events
+  (`tools/tool_input_stream.rs`), schema helpers (`tools/schema.rs`), spawn
+  tool definitions, `build_tool_set` with tool-name filtering and the
+  no-attribution terminal description (`tools/mod.rs`), and agent tool input
+  schema plus `build_agent_tool_set` (`prompt_format.rs`).
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
