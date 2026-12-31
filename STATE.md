@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 41,065 lines in `rs-freebuff/src`.
+- Rust code size: 41,900 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -193,6 +193,15 @@ root and push that too. End commit messages with the Codebuff footer.
   (snapshots, enrichment, provider body normalization), and
   `model_request.rs` (background request stream traits). Background requests
   use the injected `ModelRequestFactory`; timeouts are not enforced yet.
+- Step runner (`src/run_agent_step.rs`): `run_agent_step` builds the step
+  request through `get_agent_stream_from_template`, drops unanswered tool calls
+  and expired messages, caps tool images, adds the non-prefill continuation
+  message, runs `process_stream`, applies the to-do loop, file-edit loop,
+  follow-up to-do nudge, suggest-prompts, empty-final-reply, and to-do progress
+  guards, and returns step calls, results, and end-of-turn state. The model
+  plugs in through `StepModel`; `n > 1` uses `prompt_n`. Not yet wired here:
+  credit accounting from stream usage, context-usage receipts, cache-debug and
+  trace hooks, and the base3 root step reminder TTL exception.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
