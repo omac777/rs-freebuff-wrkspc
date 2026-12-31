@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 43,292 lines in `rs-freebuff/src`.
+- Rust code size: 45,511 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -218,6 +218,16 @@ root and push that too. End commit messages with the Codebuff footer.
   params, file context, templates, steering, programmatic, compaction, ledger,
   tools, and web hooks, and maps the loop output to `MainPromptLoopOutcome`.
   `MainPromptLoopRequest.file_context` is now the full `ProjectFileContext`.
+- Mechanical compaction (`src/compact_history.rs`, `src/compaction_working_set.rs`):
+  full port of `compact-history.ts` and `compaction-working-set.ts`.
+  Includes `compactMessages` (summary entries, tool-call and tool-result
+  summaries, per-role budgets, re-compaction of earlier summaries, carried
+  images, part-length tags), `capProtectedToolBatch`, the runtime request
+  pass (`compactRequestHistory`: protected prefix, working set with carried
+  reads and outline stubs, user memory allowance, shortened requests, newest
+  todos), and `compactHistoryNow` with the shrink check and abandon callback.
+  Gap: telemetry logging (`Context compaction completed` event) stays in the
+  caller; the logger argument is not part of the Rust params.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
