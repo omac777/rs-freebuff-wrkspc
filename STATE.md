@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 51,972 lines in `rs-freebuff/src`.
+- Rust code size: 52,917 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -353,13 +353,26 @@ root and push that too. End commit messages with the Codebuff footer.
   `main.rs` `run_agent` no longer downloads or launches the original binary;
   it logs in, creates an `AgentSession`, and runs a line-based prompt loop.
 
+- Local project context (`src/file_context.rs`, `src/skills.rs`,
+  `src/find_files_runtime.rs`, `src/agent_session.rs`):
+  `build_project_file_context` now fills project knowledge files (one per
+  directory, AGENTS.md over CLAUDE.md), home knowledge files, git branch,
+  changed paths (unstaged, staged, untracked, capped at 25), commit count,
+  shallow status, GitHub visibility lookup, contributor/bot/merged-PR history
+  stats and commit-date percentiles, file/test counts, system info, and Chrome
+  availability. Skills load from project `.claude/skills` and `.agents/skills`
+  plus optional home skills, later directories win. `find_files` now has a
+  real async model client (`ReqwestFindFilesLlm`) and a local file reader
+  (`LocalRequestFilesClient`), wired into `AgentSession` with the loaded
+  skills and `ProjectFileContext`.
+
 ## Next slices
-1. Local file context and project tree extras for the system prompt (knowledge
-   files, git changes, system info, skills, local/bundled agent templates, and
-   `find_files` runtime wiring).
+1. Local and bundled agent templates (`.agents` TypeScript agent loading or a
+   Rust-native replacement; bundled base2/base3 roots), custom tools, MCP
+   config loading, and git identity metadata.
 2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
-3. Session admission, model catalog and picker, MCP, hooks, skills,
-   subagents, history and resume, telemetry and ads.
+3. Session admission, model catalog and picker, hooks, subagents, history and
+   resume, telemetry and ads.
 
 ## Reference
 Upstream TypeScript sources are in `freebuff-src/freebuff` (not committed).
