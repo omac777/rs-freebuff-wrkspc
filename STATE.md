@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 17)
+Updated: 2026-12-31 (latest 18)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 65639 lines in `rs-freebuff/src`.
+- Rust code size: 66294 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -490,6 +490,17 @@ root and push that too. End commit messages with the Codebuff footer.
   discounts and row prices, section quota grouping, shared-pool selection,
   row quota text, and model meter; added the session default model helper
   to the model store.
+
+- Session policy and helpers (`src/freebuff_model_selection.rs`,
+  `src/freebuff_session_display.rs`, `src/freebuff_session_identity.rs`,
+  `src/freebuff_referral_cache.rs`, `src/freebuff_session_api.rs`,
+  `src/freebuff_session_pools.rs`, `src/lib.rs`): added server-verdict plan
+  locks, untimed session checks, row intent, send wallet spend, session
+  countdown text, CLI instance ids and metadata, per-tier referral cache,
+  session failure classification, Retry-After parsing, API base URL, host,
+  endpoint, network-error and unreachable-message helpers; extended the
+  Freebucks shape with the daily window, spend-without-asking and untimed
+  model ids.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
