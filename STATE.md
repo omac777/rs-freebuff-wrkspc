@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 37,557 lines in `rs-freebuff/src`.
+- Rust code size: 38,424 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -170,6 +170,15 @@ root and push that too. End commit messages with the Codebuff footer.
   and `with_root_only_spawning` let `execute_with_context` route `spawn_agents`
   and `spawn_agent_inline` through the handlers, building parent system prompt,
   parent function tools, and pushing lifecycle events into the shared sink.
+- Agent validation (`src/agent_validation.rs`): `validate_single_agent`,
+  `validate_agents`, `collect_agent_ids`, `assemble_local_agent_templates`
+  with the reference defaults, duplicate-ID errors, input schema checks, and
+  generator `handleSteps` check. Uses plain JSON checks instead of zod.
+- Main prompt (`src/main_prompt.rs`): cost-mode-to-agent mapping, agent ID
+  resolution with the available-agents error, `main_prompt`, `call_main_prompt`
+  (credits reset, extra tool results, prompt-error, start/finish chunks,
+  prompt-response), and session state JSON. The step loop connects through the
+  `MainPromptLoop` trait.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
