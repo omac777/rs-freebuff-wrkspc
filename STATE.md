@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 48,197 lines in `rs-freebuff/src`.
+- Rust code size: 48,420 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -271,8 +271,11 @@ root and push that too. End commit messages with the Codebuff footer.
   `/api/v1/chat/completions` with `stream_options.include_usage`, summary
   metadata, and SSE text decoding. `async-trait` dependency added. Test added
   for async generation with a fake stream. Gaps: the conversation summary
-  store `start` still runs synchronously (background tasks are not spawned
-  yet); summary request body does not yet merge template provider options or
+  store gained async `start_async` and Tokio `spawn_start` (background
+  task with pending tracking and latest update); the sync `start` stays for
+  callers without a runtime. `spawn_start` returns None if no Tokio runtime is
+  current, and a panicking task would leave pending set (no catch_unwind yet).
+  Summary request body does not yet merge template provider options or
   reasoning effort; other HTTP tools/login/download remain sync.
 
 ## Next slices
