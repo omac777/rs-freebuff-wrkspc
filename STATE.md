@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 43,077 lines in `rs-freebuff/src`.
+- Rust code size: 43,389 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -213,6 +213,11 @@ root and push that too. End commit messages with the Codebuff footer.
   (`handleSteps`) live behind `ProgrammaticStepRunner` (no JS engine by
   design); turn-review, task-check, and project-profile background requests
   run after the loop in the caller; cache-debug and trace hooks are not wired.
+- Main prompt bridge (`src/main_prompt_runner.rs`): `LoopMainPromptRunner`
+  implements `MainPromptLoop` with `loop_agent_steps`. It forwards prompt
+  params, file context, templates, steering, programmatic, compaction, ledger,
+  tools, and web hooks, and maps the loop output to `MainPromptLoopOutcome`.
+  `MainPromptLoopRequest.file_context` is now the full `ProjectFileContext`.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
