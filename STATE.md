@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 12)
+Updated: 2026-12-31 (latest 13)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 61,035 lines in `rs-freebuff/src`.
+- Rust code size: 61,756 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -441,11 +441,19 @@ root and push that too. End commit messages with the Codebuff footer.
   shared in-flight `refresh`, `refreshAfterStale` with cooldown, viewer
   change refetch, refresh schedule clamping, error backoff, and dispose.
 
+- Device key signing (`src/device_signing.rs`, `Cargo.toml`, `src/lib.rs`):
+  ported base64url encoding, body SHA-256, record parsing, Ed25519 key
+  generation and PKCS#8 import through OpenSSL, request signing, unknown-key
+  error matching, the owner-only atomic `device-key.json` file store, the
+  registration HTTP client, and `FreebuffDeviceSigner` with bounded-wait
+  headers, single key load, registration retry cooldowns, persistence, and
+  `forgetRegistration`.
+
 ## Next slices
 1. Compiled Freebuff model list and fallback directory, catalog apply/selection
-   rules, device key signing, local `.agents` agent templates (TypeScript
-   loading is not portable without a JS runtime; port any Rust-native
-   replacement), native base2 `handleSteps` execution, and custom tool handlers.
+   rules, local `.agents` agent templates (TypeScript loading is not portable
+   without a JS runtime; port any Rust-native replacement), native base2
+   `handleSteps` execution, and custom tool handlers.
 2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
 3. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
