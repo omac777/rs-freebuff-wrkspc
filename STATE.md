@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-30 (latest)
+Updated: 2026-12-30 (latest 2)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 27,480 lines in `rs-freebuff/src`.
+- Rust code size: 29,014 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -91,11 +91,21 @@ root and push that too. End commit messages with the Codebuff footer.
 - Proposed-file tools (`src/tools/propose.rs`): per-run proposed content store,
   `propose_write_file` and `propose_str_replace` with bounded unified diffs,
   disk fallback, stacking, and newline normalization.
+- Agent foundations: agent ID parsing and lookup normalization, publisher trust
+  gate for executable remote templates (`src/agent_id.rs`); message helpers
+  (`assistant_content`, `drop_unanswered_tool_calls`, content strings, tool
+  result parts) in `src/messages.rs`; think-tag stripping and leak detection
+  (`src/think_tags.rs`); agent output extraction and parent output conversion
+  (`src/agent_output.rs`); agent templates and output modes
+  (`src/agent_template.rs`); agent registry with local templates, database
+  cache, and remote registry fetch with retries and template shape checks
+  (`src/agent_registry.rs`). `lookup_agent_info` handler and definition
+  (`src/tools/lookup.rs`).
 
 ## Next slices
-1. Remaining tool handlers: `find_files`, `lookup_agent_info`,
-   `spawn_agents`/`spawn_agent_inline`, `browser_logs`. Symbol index (project
-   code-map / tree-sitter parsing) for `fileTokenScores`.
+1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
+   `browser_logs`. Symbol index (project code-map / tree-sitter parsing) for
+   `fileTokenScores`.
 2. Full agent step loop and main prompt. Replace the launcher call in
    `main.rs` `run_agent`. Attach the client answer path for `ask_user` and
    apply `parse_raw_tool_call`, `cap_tool_result`, and `bound_tool_result`.
