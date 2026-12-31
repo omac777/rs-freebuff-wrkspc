@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 33,876 lines in `rs-freebuff/src`.
+- Rust code size: 34,139 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -131,6 +131,10 @@ root and push that too. End commit messages with the Codebuff footer.
   JSON repairs and tool-name aliases (`repair_tool_json.rs`), and custom tool
   input repairs (`repair_custom_tool_input.rs`). History leak detection now
   only checks the message head, like the reference.
+- Stream pipeline: provider chunk types (`stream_chunk.rs`) and the tool
+  stream parser (`tool_stream_parser.rs`): extracts XML tool calls from text,
+  flushes consolidated text before tool calls, forwards native tool call
+  chunks, and flushes buffered text on end or abort.
 
 ## Next slices
 1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
