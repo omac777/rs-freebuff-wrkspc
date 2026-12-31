@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 21)
+Updated: 2026-12-31 (latest 22)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 68000 lines in `rs-freebuff/src`.
+- Rust code size: 68369 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -528,6 +528,12 @@ root and push that too. End commit messages with the Codebuff footer.
   session merge, live-slot check, gate-code table and lookup. Extended the
   Freebucks and rate-limit shapes with quiet meter, upgrade hidden, period
   and reset fields.
+
+- Session relaunch and crash recovery (`src/freebuff_session_relaunch.rs`,
+  `src/lib.rs`): added launcher-scoped relaunch handoff with token
+  fingerprint and 2-minute expiry, owner-only 0600 files, live session
+  records, process liveness check, scoped forget, crashed-session recovery
+  with atomic claim and dead-record cleanup.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
