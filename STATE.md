@@ -57,12 +57,30 @@ root and push that too. End commit messages with the Codebuff footer.
 - `agent_stream`: chat-completions request, SSE decoder, event assembly,
   tool-call accumulation, turn result. This is the provider layer only.
 
+- Tool-call parse guard (`src/tools/call.rs`): repeated stringified input
+  parse, bare-string field repair allowlist, truncated JSON prefix detection,
+  cut-off call messages, format-value errors, unavailable tool message,
+  validation hints, and optional schema validation hook. The truncated-rewrite
+  guard for `write_file` was already in `src/tools/text.rs`.
+- Skills (`src/skills.rs`): SKILL.md frontmatter parse and validation, name
+  rules, description clamp, skill definitions, base-directory content format,
+  available-skills XML, disk loading with project precedence, document reader.
+- Web-backed tool handlers (`src/tools/web_api.rs`, `src/tools/web.rs`): client
+  for `/api/v1/{web-search,web-fetch,docs-search,gravity-index,generate-image}`
+  with auth headers, retry policy, and image job polling; definitions and
+  execution for `web_search`, `read_docs`, `generate_image`, `gravity_index`,
+  `cloud_plan_ready`, and `skill`. `ToolExecutor::execute_with_context` runs
+  local, session, and web tools together.
+
 ## Next slices
-1. `find_files` handler and the remaining tool handlers (web search, read_url,
-   read_docs, spawn_agents, skills, etc.) plus the tool-call parser with
-   stringified input, bare-string repair, and truncated JSON guard.
+1. Remaining tool handlers: `read_url` (client fetch with SSRF checks and HTML
+   text extraction), `read_subtree` (needs the project file tree and tree
+   truncation), `propose_write_file`/`propose_str_replace`, `find_files`,
+   `lookup_agent_info`, `spawn_agents`/`spawn_agent_inline`.
 2. Full agent step loop and main prompt. Replace the launcher call in
-   `main.rs` `run_agent`. Attach the client answer path for `ask_user`.
+   `main.rs` `run_agent`. Attach the client answer path for `ask_user` and
+   apply `parse_raw_tool_call`, `cap_tool_result`, and `bound_tool_result`
+   (token counter and fit-tool-results are not ported yet).
 2. Full agent step loop and main prompt. Replace the launcher call in
    `main.rs` `run_agent`.
 3. Local file context and project tree for the system prompt.
