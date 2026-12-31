@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 48,382 lines in `rs-freebuff/src`.
+- Rust code size: 49,477 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -308,10 +308,17 @@ root and push that too. End commit messages with the Codebuff footer.
   `run_normal_login`; `tools/web_api.rs` and `tools/read_url.rs` tool call
   paths still use the sync wrappers.
 
+- `find_files` (`src/find_files.rs`): key and non-obvious file-picker prompts,
+  example file shuffle, path validation, message trimming and cache-control
+  cleanup, client `request_files` updates, read-files rendering with
+  `referencedBy`, and injected async `FindFilesLlm` / `RequestFilesClient`
+  traits. Tool definition and `ToolExecutor::with_find_files_runtime` are wired.
+- `spawn_agents`/`spawn_agent_inline` handler dispatch is wired with the spawn
+  runtime and tests.
+
 ## Next slices
-1. Remaining tool handlers: `find_files`, `spawn_agents`/`spawn_agent_inline`,
-   `browser_logs`. Symbol index (project code-map / tree-sitter parsing) for
-   `fileTokenScores`.
+1. Remaining tool handler: `browser_logs` and a client tool-call bridge.
+   Symbol index (project code-map / tree-sitter parsing) for `fileTokenScores`.
 2. Full agent step loop and main prompt. Replace the launcher call in
    `main.rs` `run_agent`. Attach the client answer path for `ask_user` and
    apply `parse_raw_tool_call`, `cap_tool_result`, and `bound_tool_result`.
