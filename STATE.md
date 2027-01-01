@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 39)
+Updated: 2027-01-01 (latest 40)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 88444 lines in `rs-freebuff/src`.
+- Rust code size: 90064 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -732,6 +732,21 @@ root and push that too. End commit messages with the Codebuff footer.
   log HTTP sender/timer, connection timer loop, and OS keychain backend are
   host hooks; fingerprint JSON fields are an approximation without optional
   system packages; BYOK credential resolution is not wired.
+
+## Slice 40
+- Image and client utilities (`src/image_display.rs`, `src/terminal_images.rs`,
+  `src/image_thumbnail.rs`, `src/image_handler.rs`, `src/image_processor.rs`,
+  `src/clipboard_image.rs`, `src/codebuff_client.rs`,
+  `src/profile_survey_api.rs`, `src/lib.rs`, `Cargo.toml`, `Cargo.lock`):
+  added terminal image display sizing and iTerm2/Kitty escape sequences;
+  native thumbnail pixel extraction; image validation, path normalization,
+  BMP/TIFF-to-PNG transcoding, size compression, and inline image path
+  extraction; pending-image message assembly; Linux/macOS clipboard image,
+  file path, and text readers; Codebuff client header and tool output
+  helpers; and the profile survey HTTP/fake client. Added the `image` crate
+  for native decoding. Gaps: Sixel rendering still returns no sequence;
+  clipboard helpers have no command timeout; survey HTTP is not wired to
+  the UI; Codebuff SDK client construction remains unported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
