@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 69)
+Updated: 2027-01-01 (latest 70)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 113451 lines in `rs-freebuff/src`.
+- Rust code size: 114027 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1074,6 +1074,18 @@ root and push that too. End commit messages with the Codebuff footer.
   tagging, advertiser tags, slugs, domains, and procedure tagging. Gaps: unit
   tests were compiled but not executed; the helpers are not wired into procedure
   save paths yet.
+
+## Slice 70
+- Sign-up step and skill versions (`src/sponsored_signup_step.rs`,
+  `src/sponsored_skill_versions.rs`): ported the first tracked sign-up link
+  scan with punctuation and bracket trimming, bfcid slot checks, size and
+  userinfo limits, tracked landing fallback when an account is needed, and
+  tracked advertiser link validation. Ported skill version bumps with key-order
+  independent JSON comparison, check label exclusion, and patch/minor/major
+  rules. Added tests for sign-up links, landing fallback, version bump rules,
+  and version formatting. Gaps: unit tests were compiled but not executed; the
+  sign-up step takes a boolean for a skill user step until the skill parser is
+  ported; these modules are not wired into run paths yet.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
