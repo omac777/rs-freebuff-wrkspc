@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 71)
+Updated: 2027-01-01 (latest 72)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 115240 lines in `rs-freebuff/src`.
+- Rust code size: 117513 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1098,6 +1098,19 @@ root and push that too. End commit messages with the Codebuff footer.
   requirements, routes and compiled checks. Gaps: unit tests were compiled but
   not executed; generated check regexes may use JS-only lookarounds and are not
   run by the step driver yet.
+
+## Slice 72
+- Sponsored conversion measurement (`src/sponsored_conversion.rs`): ported the
+  legacy v1, agent v2 and simple onboarding v3 conversion definition schemas,
+  strict report and evidence schemas, agent conversion input, directive
+  parsing, tool capability check, pending state, report merging with clock skew
+  and evidence window rules, rejected-evidence reporting, browser metadata
+  reporting, timeout handling and the fixed browser extraction expression.
+- Soft environment warning (`src/sponsored_environment_warning.rs`): ported
+  the runtime vocabulary, warning schema parser, OS and runtime mismatch
+  message builder, and server warning parser.
+- Added tests for both modules. Gaps: unit tests were compiled but not
+  executed; the conversion assessment is not yet wired into the run driver.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
