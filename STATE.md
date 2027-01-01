@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 73)
+Updated: 2027-01-01 (latest 74)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 119819 lines in `rs-freebuff/src`.
+- Rust code size: 120676 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1122,6 +1122,16 @@ root and push that too. End commit messages with the Codebuff footer.
   Added tests for parsing, rendering, globs, versions, tracked links, consent
   view and web refusal. Gaps: unit tests were compiled but not executed; JS
   regex features not supported by the Rust regex crate fail validation.
+
+## Slice 74
+- Sponsored skill check evaluator (`src/sponsored_skill_checks.rs`): ported the
+  check context interface, privileged secret patterns, run artifact paths, file
+  existence and content checks, package declarations, npm version floors, env
+  key declarations, credential and user confirmation checks, script and command
+  runs, secret scans, scope checks, result types and retry feedback. Added a
+  mock-context test module. Gaps: unit tests were compiled but not executed;
+  the context trait is synchronous, and JS-only regex syntax cannot be compiled
+  by the Rust regex crate.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
