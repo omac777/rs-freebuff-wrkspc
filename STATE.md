@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 70)
+Updated: 2027-01-01 (latest 71)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 114027 lines in `rs-freebuff/src`.
+- Rust code size: 115240 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1086,6 +1086,18 @@ root and push that too. End commit messages with the Codebuff footer.
   and version formatting. Gaps: unit tests were compiled but not executed; the
   sign-up step takes a boolean for a skill user step until the skill parser is
   ported; these modules are not wired into run paths yet.
+
+## Slice 71
+- Structured skill fit format (`src/sponsored_skill_fit_format.rs`): ported the
+  route ecosystems, framework and manifest tables, fit file names, plain npm
+  majors, version floors, package.json dependency parsing, brace glob
+  expansion, fit-file glob checks, fit validation with all error paths,
+  vocabulary text, implied requirements, route resolution, manifest globs, and
+  preflight check compilation for manifest, route, versions and absent markers.
+  Added tests for versions, package parsing, globs, validation, vocabulary,
+  requirements, routes and compiled checks. Gaps: unit tests were compiled but
+  not executed; generated check regexes may use JS-only lookarounds and are not
+  run by the step driver yet.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
