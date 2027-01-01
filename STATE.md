@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 51)
+Updated: 2027-01-01 (latest 52)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 99530 lines in `rs-freebuff/src`.
+- Rust code size: 101454 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -892,6 +892,19 @@ root and push that too. End commit messages with the Codebuff footer.
   supports x86_64 only; focus stays on Linux x86_64 and macOS. Gaps: seccomp
   probe runtime was not executed; aarch64 containment stays unavailable;
   probe caching and wrapped command refusals remain unported.
+
+## Slice 52
+- Sponsored shell command refusals (`src/sponsored_command_refusals.rs`,
+  `src/sponsored_local_execution.rs`, `src/lib.rs`): ported the quote-aware
+  shell lexer, wrapper walk and command classes for destructive database
+  commands, container lifecycle commands, native builds, refused git
+  invocations, package-manager installs, unverifiable wrapper depth and
+  PowerShell encoded/file commands. Added the refusal messages, PowerShell
+  UTF-16LE decoding, task-runner and script-name rules, SQL client text
+  checks, and the wrapper-aware git fallback in local execution. Gaps: a
+  focused test for refused command classes was not executed (tests are
+  compiled only); callers in sponsored run shell execution are still to be
+  wired; probe caching remains unported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
