@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 58)
+Updated: 2027-01-01 (latest 59)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 103690 lines in `rs-freebuff/src`.
+- Rust code size: 104086 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -962,6 +962,15 @@ root and push that too. End commit messages with the Codebuff footer.
   summary instruction and summary scrubber. Gaps: unit tests were compiled
   but not executed; these modules are not wired into tool or server routes
   yet.
+
+## Slice 59
+- Refresh, procedure steps, run spec and verification coverage
+  (`src/sponsored_proposal_refresh.rs`, `src/sponsored_procedure_steps.rs`,
+  `src/sponsored_run_spec.rs`, `src/sponsored_verification_reporting.rs`,
+  `src/lib.rs`): ported the proposal refresh gate, numbered step parser and
+  needs-user matcher, step count formatting, run spec version and prompt slot
+  filling, and verification coverage totals. Gaps: unit tests were compiled
+  but not executed; these modules are not wired into callers yet.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
