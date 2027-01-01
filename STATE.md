@@ -1001,12 +1001,22 @@ root and push that too. End commit messages with the Codebuff footer.
   are not wired into setup or run paths yet.
 
 ## Next slices
-1. Catalog apply/selection rules, model store and picker wiring, local
+1. Finish `sponsored-run-credentials` output redaction (exact, edge, projected,
+   hex, base64, URL spellings and deep-object redaction) and add tests for the
+   credential, instant setup and redaction paths.
+2. Port remaining standalone sponsored modules that do not depend on the skill
+   format: `sponsored-run-links`, `sponsored-signup-step`, `sponsored-run-prompt`,
+   `sponsored-skill-versions`, `sponsored-run-spec-client`, and
+   `sponsored-skill-delivery`.
+3. Port the sponsored skill format and checks cluster (`sponsored-skill`,
+   `sponsored-skill-fit-format`, `sponsored-skill-checks`, `sponsored-skill-fit`,
+   `sponsored-skill-layer2`, `sponsored-skill-lineage`, and the skill registry).
+4. Catalog apply/selection rules, model store and picker wiring, local
    `.agents` agent templates (TypeScript loading is not portable without a JS
    runtime; port any Rust-native replacement), native base2 `handleSteps`
    execution, and custom tool handlers.
-2. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
-3. Session admission, model catalog and picker, hooks, subagents, history and
+5. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
+6. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
 
 ## Reference
