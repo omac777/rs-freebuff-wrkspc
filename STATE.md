@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 26)
+Updated: 2026-12-31 (latest 27)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 70300 lines in `rs-freebuff/src`.
+- Rust code size: 70663 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -564,6 +564,15 @@ root and push that too. End commit messages with the Codebuff footer.
   detection, legacy dead-owner lookup, and owner forget; ported session unit,
   elapsed time, timeout, token count, context usage formatters, streak week
   slots, streak line and bonus note, layout-gated note, and wordmark text.
+
+- Freebucks display and daily-pool shown figures
+  (`src/freebucks_display.rs`, `src/freebuff_session_pools.rs`,
+  `src/freebuff_model_selection.rs`, `src/lib.rs`): added running-hour
+  spread for the daily pool, drain end time, refill pending, reset copy,
+  daily figure and header line, allowance formatting, price text, reset
+  countdown, refund line, and price sorting. Extended the Freebucks shapes
+  with wallet, streak bonus, reset timezone, note, open hours, and monthly
+  usage.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
