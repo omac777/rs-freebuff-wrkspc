@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 63)
+Updated: 2027-01-01 (latest 64)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 107815 lines in `rs-freebuff/src`.
+- Rust code size: 108114 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1010,11 +1010,21 @@ root and push that too. End commit messages with the Codebuff footer.
   compiled but not executed; redaction helpers are not wired into tool output
   or run paths yet.
 
+## Slice 64
+- Procedure runtime inputs (`src/sponsored_procedure_inputs.rs`): ported the
+  `{{advertiserLink}}`, `{{advertiserClickId}}` and `{bfcid}` placeholders,
+  `{bfcid}` slot resolution with URL-encoded form, advertiser click id
+  extraction from an https link, runtime input section rendering with
+  unavailable and skip instructions, and execution prompt assembly. Added
+  tests for template preservation, invalid attribution, legacy declarations,
+  click id shapes, and section rules. Gaps: unit tests were compiled but not
+  executed; these inputs are not wired into run or prompt paths yet.
+
 ## Next slices
-1. Port remaining standalone sponsored modules that do not depend on the skill
-   format: `sponsored-run-links`, `sponsored-signup-step`, `sponsored-run-prompt`,
+1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
    `sponsored-skill-versions`, `sponsored-run-spec-client`, and
-   `sponsored-skill-delivery`.
+   `sponsored-run-prompt`; `sponsored-run-links` and `sponsored-skill-delivery`
+   need the skill format and skill parser first.
 2. Port the sponsored skill format and checks cluster (`sponsored-skill`,
    `sponsored-skill-fit-format`, `sponsored-skill-checks`, `sponsored-skill-fit`,
    `sponsored-skill-layer2`, `sponsored-skill-lineage`, and the skill registry).
