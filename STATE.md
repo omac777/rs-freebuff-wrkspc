@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 75)
+Updated: 2027-01-01 (latest 76)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 121114 lines in `rs-freebuff/src`.
+- Rust code size: 122728 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1141,6 +1141,18 @@ root and push that too. End commit messages with the Codebuff footer.
   command result parsing. Added tests for quoting, lockfiles, result parsing
   and a temporary workspace context. Gaps: unit tests were compiled but not
   executed; the local context uses std::fs and a synchronous command callback.
+
+## Slice 76
+- Fit oracle (`src/sponsored_skill_fit.rs`): ported repository fact building
+  with manifest caps and dependency budgets, npm and Python manifest name
+  extraction, legacy framework facts, three-valued check verdicts, version
+  floors and route verdicts, format-2 fit block verdicts, skill fit evaluation
+  and refusal, ecosystem summaries, fact projections, static check context and
+  fact-check filtering. Re-exported fit-format helpers and added a
+  fit-ecosystem manifest helper. Added tests for facts, manifest parsing,
+  verdicts, projections and the static context. Gaps: unit tests were compiled
+  but not executed; manifest sorting uses byte order rather than localeCompare,
+  and JS-only regex syntax is not supported by the Rust regex crate.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
