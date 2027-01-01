@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 53)
+Updated: 2027-01-01 (latest 54)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 101798 lines in `rs-freebuff/src`.
+- Rust code size: 102211 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -915,6 +915,15 @@ root and push that too. End commit messages with the Codebuff footer.
   reuses the shared cache. Gaps: cache tests were compiled but not executed;
   the async timer expiry is replaced by expiry on lookup; callers outside the
   cached capability wrapper are still to be wired.
+
+## Slice 54
+- Sponsored env file saving (`src/sponsored_env_file.rs`, `src/lib.rs`): ported
+  dotenv line quoting, existing-line upsert and duplicate removal, env file
+  selection, no-follow file reads, and the guarded save flow with keepExisting,
+  ignored-file checks, git-dir staging, atomic replace or hard-link publish,
+  and private credential name checks. The host supplies the git ignore and
+  staging-dir callbacks. Gaps: unit tests were compiled but not executed; the
+  module is not yet wired into a spawned hosted command or setup flow.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
