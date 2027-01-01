@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 74)
+Updated: 2027-01-01 (latest 75)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 120676 lines in `rs-freebuff/src`.
+- Rust code size: 121114 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1132,6 +1132,15 @@ root and push that too. End commit messages with the Codebuff footer.
   mock-context test module. Gaps: unit tests were compiled but not executed;
   the context trait is synchronous, and JS-only regex syntax cannot be compiled
   by the Rust regex crate.
+
+## Slice 75
+- Local step check context (`src/sponsored_step_check_context.rs`): ported the
+  worktree file listing with env templates beside each package.json, baseline
+  capture and changed-file reporting, lockfile package manager detection,
+  shell argument quoting, the local check context implementation, and terminal
+  command result parsing. Added tests for quoting, lockfiles, result parsing
+  and a temporary workspace context. Gaps: unit tests were compiled but not
+  executed; the local context uses std::fs and a synchronous command callback.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
