@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 68)
+Updated: 2027-01-01 (latest 69)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 112965 lines in `rs-freebuff/src`.
+- Rust code size: 113451 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1064,6 +1064,16 @@ root and push that too. End commit messages with the Codebuff footer.
   link gates, logo checks, setup and verification panels, menu order, minimized
   rule, offer plan and JSON rows. Gaps: unit tests were compiled but not
   executed; the view model is not wired into any surface yet.
+
+## Slice 69
+- Ad link UTM tags (`src/ad_link_utm.rs`): ported default UTM campaign slugs
+  with NFKD normalization, advertiser landing URL tags, untagged link
+  tagging, registrable advertiser domains, URL and file extension checks, code
+  span skipping, command-before-URL checks, and prose link tagging. Added
+  `unicode-normalization` as a dependency for NFKD. Added tests for link
+  tagging, advertiser tags, slugs, domains, and procedure tagging. Gaps: unit
+  tests were compiled but not executed; the helpers are not wired into procedure
+  save paths yet.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
