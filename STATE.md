@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 31)
+Updated: 2026-12-31 (latest 32)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 74151 lines in `rs-freebuff/src`.
+- Rust code size: 75892 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -600,6 +600,20 @@ root and push that too. End commit messages with the Codebuff footer.
   dismiss and event effects, back, text editing, finish, key mapping, copy
   lines), enter key detection, chat input key interception, smart column
   layout, and activity tracking.
+
+- Theme system (`src/terminal_color_detection.rs`, `src/theme_config.rs`,
+  `src/theme_system.rs`, `src/lib.rs`): added OSC 10/11 terminal color
+  detection (support gate, query parsing, xterm color conversion, brightness
+  and theme mapping, env and fallback evidence, async OSC query with
+  timeouts), theme config with custom colors, plugin trait, override merge,
+  default-color resolution and `buildTheme`, default dark/light themes,
+  markdown palettes, truecolor checks, logo colors, VS Code/JetBrains/Zed
+  theme detection and settings paths, IDE theme inference, platform theme
+  detection, reactive theme store, OSC theme cache/apply, system theme
+  resolver, watch target list, and theme hooks (`detect_system_theme`,
+  `initialize_theme_store`, `use_theme`). Gaps: file watcher service and
+  SIGUSR2 handler are host-process hooks; `setup_file_watchers` and
+  `enable_manual_theme_refresh` are placeholders for that host wiring.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
