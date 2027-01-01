@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 56)
+Updated: 2027-01-01 (latest 57)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 102978 lines in `rs-freebuff/src`.
+- Rust code size: 103306 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -944,6 +944,15 @@ root and push that too. End commit messages with the Codebuff footer.
   workspace-target offer detection, turn ending and verdict rules, partial
   edit diagnostic text and user copy. Gaps: unit tests were compiled but not
   executed; these rules are not wired into serving or reporting paths yet.
+
+## Slice 57
+- Consent, execution surfaces and advertiser CTA (`src/sponsored_consent.rs`,
+  `src/sponsored_execution_surface.rs`, `src/sponsored_proposal_cta.rs`,
+  `src/lib.rs`): ported the fixed consent sentences and card disclosure, name
+  escaping and length cap, execution surface lists and checks, CLI/Desktop
+  surface selection, Supabase mode lookup, and the advertiser CTA link with
+  token shape checks and `bfcid` replacement. Gaps: unit tests were compiled
+  but not executed; these helpers are not wired into UI or server paths yet.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
