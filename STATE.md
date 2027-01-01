@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 27)
+Updated: 2026-12-31 (latest 28)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 70663 lines in `rs-freebuff/src`.
+- Rust code size: 71217 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -573,6 +573,14 @@ root and push that too. End commit messages with the Codebuff footer.
   countdown, refund line, and price sorting. Extended the Freebucks shapes
   with wallet, streak bonus, reset timezone, note, open hours, and monthly
   usage.
+
+- Chat history, metadata, titles, prompt history
+  (`src/chat_history.rs`, `src/thread_title.rs`, `src/lib.rs`): added
+  thread title prompts and sanitizer; chat sidecar metadata write and
+  validation; chat list with sidecar fallback and unreadable entries;
+  oversized log cleanup; safe chat deletion; relative time formatting; title
+  fetch; user and system message builders; prompt history load and atomic
+  owner-only save.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
