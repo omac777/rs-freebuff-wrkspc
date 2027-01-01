@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 42)
+Updated: 2027-01-01 (latest 43)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 92130 lines in `rs-freebuff/src`.
+- Rust code size: 93113 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -780,6 +780,21 @@ root and push that too. End commit messages with the Codebuff footer.
   exit cleanup orchestration with a timeout. Gaps: exit cleanup singleton
   and process exit hook are not wired; active-run handler registration uses
   a token instead of a closure.
+
+## Slice 43
+- Freebuff product helpers (`src/freebuff_model_name.rs`,
+  `src/freebuff_streak_line.rs`, `src/freebuff_session_charge.rs`,
+  `src/freebuff_session_pause.rs`, `src/freebuff_plan_summary.rs`,
+  `src/freebuff_privacy.rs`, `src/freebuff_price_order.rs`,
+  `src/freebuff_default_model_migration.rs`, `src/freebuff_limit_nudge.rs`,
+  `src/pause_notice.rs`, `src/engagement_tracker.rs`,
+  `src/freebuff_streak.rs`, `src/lib.rs`): added picker model names, streak
+  lines and slots, session charge text, pause rules, plan and free-window
+  summaries, privacy signals, picker price ordering, saved default model
+  migration, limit nudges, pause notice decisions, engagement tracker state,
+  and usage-date/streak calculations with reward pool rules. Gaps: engagement
+  tracker timer start needs the shared-scheduler helper; model availability
+  notices and country display names are not ported yet.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
