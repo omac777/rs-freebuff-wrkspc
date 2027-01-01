@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 54)
+Updated: 2027-01-01 (latest 55)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 102211 lines in `rs-freebuff/src`.
+- Rust code size: 102692 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -924,6 +924,17 @@ root and push that too. End commit messages with the Codebuff footer.
   and private credential name checks. The host supplies the git ignore and
   staging-dir callbacks. Gaps: unit tests were compiled but not executed; the
   module is not yet wired into a spawned hosted command or setup flow.
+
+## Slice 55
+- Sponsored policy and package-resolve rules (`src/sponsored_os_policy.rs`,
+  `src/sponsored_client_version.rs`, `src/sponsored_run_token.rs`,
+  `src/sponsored_package_resolve.rs`, `src/lib.rs`): ported the per-OS rollout
+  switches and throttled unrecognised-value reporter, client version parsing
+  from user agents, run and merge token lifetimes, installer version check,
+  resolve path, npm/PyPI name and exact-version patterns, body schema parsing,
+  and resolve response JSON conversion. Gaps: unit tests were compiled but not
+  executed; schema validation is hand-written and does not include Zod's
+  exact error messages.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
