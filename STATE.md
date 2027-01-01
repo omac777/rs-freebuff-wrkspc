@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 61)
+Updated: 2027-01-01 (latest 62)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 105732 lines in `rs-freebuff/src`.
+- Rust code size: 106424 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -990,6 +990,15 @@ root and push that too. End commit messages with the Codebuff footer.
   inspection, preview, approval, file, identity and default identity types.
   Gaps: unit tests were compiled but not executed; these helpers and contracts
   are not wired into report or Desktop setup paths yet.
+
+## Slice 62
+- Credential declarations and instant setup (`src/sponsored_run_credentials.rs`,
+  `src/sponsored_instant_setup.rs`, `src/lib.rs`): ported directive parsing,
+  credential name and URL checks, declarations, normalization, value checks,
+  environment injection, instant setup declarations and response parsing, and
+  sign-up email slot filling and removal. Gaps: unit tests were compiled but
+  not executed; credential output redaction is not ported yet; these modules
+  are not wired into setup or run paths yet.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
