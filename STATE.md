@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 47)
+Updated: 2027-01-01 (latest 48)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 97825 lines in `rs-freebuff/src`.
+- Rust code size: 98724 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -849,6 +849,17 @@ root and push that too. End commit messages with the Codebuff footer.
   frames are not parsed; the hypothesis exception autocapture hook is not
   wired; analytics log file reader, axiom-only ingest and log shipper sender
   remain unported.
+
+## Slice 48
+- Sponsored capability and local execution rules
+  (`src/sponsored_capabilities.rs`, `src/sponsored_local_execution.rs`,
+  `src/lib.rs`): added the capability vocabulary, total tool classification,
+  grant checks, tool-name filtering, write/read path policies, credential and
+  CI refusals; added local containment types, availability copy, branch slug,
+  grant sets and names, POSIX and Windows environment scrubs, credential
+  shape assertions, install refusal copy and refused git subcommands. Gaps:
+  wrapped shell command refusal and install-invocation parsing, containment
+  probing, CLI capability inspection, and probe caching remain unported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
