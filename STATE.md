@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 33)
+Updated: 2026-12-31 (latest 34)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 77250 lines in `rs-freebuff/src`.
+- Rust code size: 78816 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -627,6 +627,19 @@ root and push that too. End commit messages with the Codebuff footer.
   quarantine, chat id path validation, and load/save for run state and
   messages. Gaps: logger output for save failures is not wired; the
   sponsored project identity write in `project-files.ts` is not ported.
+
+- Block operations and message block helpers (`src/think_tag_parser.rs`,
+  `src/message_block_helpers.rs`, `src/block_operations.rs`, `src/lib.rs`):
+  added think-tag parsing with partial-tag buffering; block helpers for agent
+  base names, plan extraction/scrubbing/insertion, hidden agent stripping,
+  auto-collapse, spawn result content extraction, interruption notices, agent
+  block creation, recursive updates, nesting, extraction, moving spawn agent
+  blocks, ask-user transforms, tool output updates with terminal sanitizing,
+  and YAML-style tool output formatting; and streaming block operations for
+  root text/reasoning deltas, think-tag splitting across deltas, agent text
+  append/replace, tool append, completion, reasoning close, tool-input
+  preview removal, and cancellation marking. Blocks are JSON values matching
+  the chat transcript shape.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
