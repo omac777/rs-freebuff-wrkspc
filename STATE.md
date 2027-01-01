@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 52)
+Updated: 2027-01-01 (latest 53)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 101454 lines in `rs-freebuff/src`.
+- Rust code size: 101798 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -905,6 +905,16 @@ root and push that too. End commit messages with the Codebuff footer.
   focused test for refused command classes was not executed (tests are
   compiled only); callers in sponsored run shell execution are still to be
   wired; probe caching remains unported.
+
+## Slice 53
+- Sponsored git probe cache (`src/sponsored_git_probe_cache.rs`,
+  `src/sponsored_cli_capability.rs`, `src/lib.rs`): ported the `ls-files`
+  cache keyed by git's index inode, size and times, with racy-index rejection,
+  TTL, most-recent-root eviction and the shared cache. The CLI capability
+  inspection now uses the probe helper and `cached_sponsored_cli_capability`
+  reuses the shared cache. Gaps: cache tests were compiled but not executed;
+  the async timer expiry is replaced by expiry on lookup; callers outside the
+  cached capability wrapper are still to be wired.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
