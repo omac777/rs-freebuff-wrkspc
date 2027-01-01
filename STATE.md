@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 29)
+Updated: 2026-12-31 (latest 30)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 72348 lines in `rs-freebuff/src`.
+- Rust code size: 73081 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -587,6 +587,12 @@ root and push that too. End commit messages with the Codebuff footer.
   matching, kill argument parsing, kill tracking, kill awareness, plain
   exit-file read detection, tool-call exit awareness, seen exit registry,
   wake prompt builder, and wake label.
+
+- Input profile and terminal UI utilities (`src/input_profile.rs`,
+  `src/terminal_ui_utils.rs`, `src/lib.rs`): added input counting,
+  sealing, taking, and encoding; input mode configs; keypad enter and
+  printable mapping; shell detection; path tab completion; safe http(s)
+  URL opening; editor command building and opening; directory browser.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
