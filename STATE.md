@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 30)
+Updated: 2026-12-31 (latest 31)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 73081 lines in `rs-freebuff/src`.
+- Rust code size: 74151 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -593,6 +593,13 @@ root and push that too. End commit messages with the Codebuff footer.
   sealing, taking, and encoding; input mode configs; keypad enter and
   printable mapping; shell detection; path tab completion; safe http(s)
   URL opening; editor command building and opening; directory browser.
+
+- Profile survey and chat input (`src/profile_survey.rs`,
+  `src/chat_input.rs`, `src/lib.rs`): added the profile survey state
+  machine (numbered options, selection toggle, answer validity, answer,
+  dismiss and event effects, back, text editing, finish, key mapping, copy
+  lines), enter key detection, chat input key interception, smart column
+  layout, and activity tracking.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
