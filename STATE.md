@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 32)
+Updated: 2026-12-31 (latest 33)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 75892 lines in `rs-freebuff/src`.
+- Rust code size: 77250 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -614,6 +614,19 @@ root and push that too. End commit messages with the Codebuff footer.
   `initialize_theme_store`, `use_theme`). Gaps: file watcher service and
   SIGUSR2 handler are host-process hooks; `setup_file_watchers` and
   `enable_manual_theme_refresh` are placeholders for that host wiring.
+
+- Keyboard actions and run-state storage (`src/keyboard_actions.rs`,
+  `src/run_state_storage.rs`, `src/safe_json.rs`,
+  `src/write_file_atomic.rs`, `src/project_files.rs`, `src/lib.rs`): added
+  the chat keyboard action resolver with mode, menu, history, queue, dock,
+  survey, and exit priorities; safe JSON serialization with oversized-string
+  fallback; atomic durable writes with async counterpart; project root,
+  current chat id, project data dir and most-recent chat dir helpers; and
+  run-state storage with live provider, checkpoint coalescing, save
+  throttling, error classification, shape summaries, corrupt-file
+  quarantine, chat id path validation, and load/save for run state and
+  messages. Gaps: logger output for save failures is not wired; the
+  sponsored project identity write in `project-files.ts` is not ported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
