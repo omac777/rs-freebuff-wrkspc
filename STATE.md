@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 60)
+Updated: 2027-01-01 (latest 61)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 105264 lines in `rs-freebuff/src`.
+- Rust code size: 105732 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -982,6 +982,14 @@ root and push that too. End commit messages with the Codebuff footer.
   receiver wire validation. Gaps: unit tests were compiled but not executed;
   the step driver result types are local placeholders and the modules are not
   wired into report or funnel paths yet.
+
+## Slice 61
+- Failure explanations and Git setup contracts (`src/sponsored_run_failure.rs`,
+  `src/sponsored_git_setup.rs`, `src/lib.rs`): ported blocker labels, legacy
+  friction classification, failure explanations, and the local Git setup
+  inspection, preview, approval, file, identity and default identity types.
+  Gaps: unit tests were compiled but not executed; these helpers and contracts
+  are not wired into report or Desktop setup paths yet.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
