@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 34)
+Updated: 2026-12-31 (latest 35)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 78816 lines in `rs-freebuff/src`.
+- Rust code size: 81297 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -640,6 +640,24 @@ root and push that too. End commit messages with the Codebuff footer.
   append/replace, tool append, completion, reasoning close, tool-input
   preview removal, and cancellation marking. Blocks are JSON values matching
   the chat transcript shape.
+
+- Stream, block, and message utilities (`src/stream_chunk_processor.rs`,
+  `src/tool_input_blocks.rs`, `src/message_updater.rs`,
+  `src/message_tree_utils.rs`, `src/queue_panel_actions.rs`,
+  `src/steering_buffer.rs`, `src/private_state.rs`, `src/helpers.rs`,
+  `src/implementor_helpers.rs`, `src/block_processor.rs`,
+  `src/bash_messages.rs`, `src/bash_context_processor.rs`, `src/lib.rs`):
+  added stream chunk destination routing and text processing; tool-input
+  preview blocks; regular and batched message updaters; message tree
+  grouping; queue panel keyboard actions; steering buffer; canonical-root
+  private state files with atomic writes; timestamp and queued preview
+  formatting; implementor detection, grouping, display names, key/value
+  extraction, diff extraction and stats, timeline, truncation, and
+  multi-prompt progress/preview; block grouping handlers; bash tool result
+  and history message builders; bash prompt context formatting and
+  conversion. Gaps: batched updater flush interval is host-driven (no timer
+  thread); timestamp uses UTC because local timezone is not available in
+  this crate.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
