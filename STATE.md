@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 46)
+Updated: 2027-01-01 (latest 47)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 97475 lines in `rs-freebuff/src`.
+- Rust code size: 97825 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -838,6 +838,17 @@ root and push that too. End commit messages with the Codebuff footer.
   identify, error capture, mirror enqueue and identity reset over an injected
   client. Gaps: default native PostHog HTTP transport is not implemented yet;
   analytics log file reader and axiom-only log ingest remain unported.
+
+## Slice 47
+- Native PostHog transport and exception budget (`src/exception_budget.rs`,
+  `src/posthog_client.rs`, `src/analytics.rs`, `src/lib.rs`): added the
+  per-process `$exception` occurrence ladder and distinct fingerprint cap;
+  added a native PostHog client that queues capture, alias, identify and
+  exception events and posts batches to `/batch/`; wired the default CLI
+  analytics client factory to the native client. Gaps: exception stack
+  frames are not parsed; the hypothesis exception autocapture hook is not
+  wired; analytics log file reader, axiom-only ingest and log shipper sender
+  remain unported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local

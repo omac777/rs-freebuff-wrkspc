@@ -15,12 +15,12 @@ Reference commit: `557551eebfd37cf835771e5cf392fe6c9bed65ed`.
 
 ## Progress dashboard
 
-Updated: 2027-01-01 (slice 46)
+Updated: 2027-01-01 (slice 47)
 
 | Measure | Current |
 | --- | --- |
-| Rust source files | 310 |
-| Rust source lines | 97475 |
+| Rust source files | 312 |
+| Rust source lines | 97825 |
 | Reference non-test TypeScript files | 1,580 |
 | Reference non-test TypeScript lines | 318,510 |
 | Rough line coverage | about 31% |
