@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 55)
+Updated: 2027-01-01 (latest 56)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 102692 lines in `rs-freebuff/src`.
+- Rust code size: 102978 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -935,6 +935,15 @@ root and push that too. End commit messages with the Codebuff footer.
   and resolve response JSON conversion. Gaps: unit tests were compiled but not
   executed; schema validation is hand-written and does not include Zod's
   exact error messages.
+
+## Slice 56
+- Windows serving and in-place contract (`src/sponsored_windows.rs`,
+  `src/sponsored_in_place.rs`, `src/lib.rs`): ported the Windows switch
+  reader, floor containment helper and funnel metadata, desktop surface/OS
+  pairing, Windows execution capability check, and the in-place version check,
+  workspace-target offer detection, turn ending and verdict rules, partial
+  edit diagnostic text and user copy. Gaps: unit tests were compiled but not
+  executed; these rules are not wired into serving or reporting paths yet.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
