@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 76)
+Updated: 2027-01-01 (latest 76, saved)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -1155,19 +1155,21 @@ root and push that too. End commit messages with the Codebuff footer.
   and JS-only regex syntax is not supported by the Rust regex crate.
 
 ## Next slices
-1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
-   `sponsored-skill-versions`, and `sponsored-run-prompt`; `sponsored-run-links`,
-   `sponsored-run-spec-client`, and `sponsored-skill-delivery` need the skill
-   format and skill parser first.
-2. Port the sponsored skill format and checks cluster (`sponsored-skill`,
-   `sponsored-skill-fit-format`, `sponsored-skill-checks`, `sponsored-skill-fit`,
-   `sponsored-skill-layer2`, `sponsored-skill-lineage`, and the skill registry).
-3. Catalog apply/selection rules, model store and picker wiring, local
+1. Finish the sponsored skill cluster: `sponsored-skill-lineage`,
+   `sponsored-skill-layer2`, the skill registry and declarations, and
+   `sponsored-declared-installs`.
+2. Port the run wiring that now has its dependencies in place:
+   `sponsored-run-prompt`, `sponsored-run-links`, `sponsored-run-spec-client`,
+   `sponsored-skill-delivery`, `sponsored-skill-client-support` and
+   `sponsored-step-driver`.
+3. Port the remaining standalone ads modules (`sponsored-conversion` is done;
+   list the unported ones from `common/src/ads` before starting).
+4. Catalog apply/selection rules, model store and picker wiring, local
    `.agents` agent templates (TypeScript loading is not portable without a JS
    runtime; port any Rust-native replacement), native base2 `handleSteps`
    execution, and custom tool handlers.
-4. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
-5. Session admission, model catalog and picker, hooks, subagents, history and
+5. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
+6. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
 
 ## Reference
