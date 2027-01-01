@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 45)
+Updated: 2027-01-01 (latest 46)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 96224 lines in `rs-freebuff/src`.
+- Rust code size: 97475 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -828,6 +828,16 @@ root and push that too. End commit messages with the Codebuff footer.
   survey HTTP client and state conversion; survey event sink, card tracker
   and CLI sender. Gaps: analytics log file and dispatcher, survey exit
   flush wiring, live ad rendering and TUI ad components remain unported.
+
+## Slice 46
+- Analytics pipeline (`src/analytics_log.rs`, `src/analytics_dispatcher.rs`,
+  `src/log_data.rs`, `src/analytics.rs`, `src/lib.rs`): added the analytics
+  event allowlist and log-payload builder; dispatcher dev gating and buffering
+  until a user id exists; log payload redaction, model selector masking, JSON
+  serialization and field-wise size fit; CLI analytics state, init, track,
+  identify, error capture, mirror enqueue and identity reset over an injected
+  client. Gaps: default native PostHog HTTP transport is not implemented yet;
+  analytics log file reader and axiom-only log ingest remain unported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
