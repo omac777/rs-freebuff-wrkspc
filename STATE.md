@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 35)
+Updated: 2026-12-31 (latest 36)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 81297 lines in `rs-freebuff/src`.
+- Rust code size: 83051 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -658,6 +658,25 @@ root and push that too. End commit messages with the Codebuff footer.
   conversion. Gaps: batched updater flush interval is host-driven (no timer
   thread); timestamp uses UTC because local timezone is not available in
   this crate.
+
+## Slice 36
+- Utility helpers (`src/quick_status.rs`, `src/error_handling.rs`,
+  `src/collapse_helpers.rs`, `src/strings.rs`, `src/text_layout.rs`,
+  `src/word_wrap_utils.rs`, `src/chat_scroll_accel.rs`,
+  `src/terminal_io.rs`, `src/terminal_title.rs`,
+  `src/terminal_reset_sequences.rs`, `src/lib.rs`): added quick status line
+  requests, in-flight line storage, subscribers, prompt/reply helpers, and
+  AI message ids; API error parsing, classification, rate-limit/gate/policy/
+  refund/wake messages, and error message creation; collapse and expand
+  helpers for messages and nested blocks; line truncation, cursor insertion,
+  ANSI stripping, and a text paste handler; input layout measurement and
+  wrapped-line tails with an approximate char-width table; wrapped cursor
+  up/down movement; scroll acceleration from environment hints; synchronous
+  tty writes and fatal error reporting; OSC title setting with tmux/screen
+  passthrough; and terminal reset sequences. Gaps: `createPasteHandler`
+  (clipboard image/file paths) is not ported; `set_terminal_title` and
+  `reset_terminal_title` write to `/dev/tty` and were not run; char widths
+  are an approximation without a Unicode width crate.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
