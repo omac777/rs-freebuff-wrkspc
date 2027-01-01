@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 43)
+Updated: 2027-01-01 (latest 44)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 93113 lines in `rs-freebuff/src`.
+- Rust code size: 94191 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -795,6 +795,22 @@ root and push that too. End commit messages with the Codebuff footer.
   and usage-date/streak calculations with reward pool rules. Gaps: engagement
   tracker timer start needs the shared-scheduler helper; model availability
   notices and country display names are not ported yet.
+
+## Slice 44
+- Usage, country, client, and ad helpers (`src/freebuff_usage_summary.rs`,
+  `src/freebuff_country_prompt.rs`, `src/ad_user_agent.rs`,
+  `src/client_platform.rs`, `src/client_user_agent.rs`,
+  `src/acquisition_matching.rs`, `src/ad_comment_url.rs`,
+  `src/ad_creative_safety.rs`, `src/ad_provider_policy.rs`,
+  `src/response_ad_positions.rs`, `src/axiom_complete_response.rs`,
+  `src/freebuff_show_all_models.rs`, `src/lib.rs`): added usage summary,
+  lifetime token totals and activity grid; country verification prompts and
+  limited-access copy; ad user agents; native client platform and version
+  parsing; client user-agent normalization; acquisition key checks; comment
+  permalink checks; creative sanitization; provider policy; response ad
+  positions; Axiom completeness guard; and the show-all-models picker rule.
+  Gaps: model availability notices with country display names and analytics
+  dispatcher/log modules remain unported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
