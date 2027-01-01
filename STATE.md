@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 44)
+Updated: 2027-01-01 (latest 45)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 94191 lines in `rs-freebuff/src`.
+- Rust code size: 96224 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -811,6 +811,23 @@ root and push that too. End commit messages with the Codebuff footer.
   positions; Axiom completeness guard; and the show-all-models picker rule.
   Gaps: model availability notices with country display names and analytics
   dispatcher/log modules remain unported.
+
+## Slice 45
+- Analytics, sponsored survey, display-ad, and adoption helpers
+  (`src/analytics_sampling.rs`, `src/log_mirror.rs`,
+  `src/sponsored_proposal_target.rs`, `src/sponsored_project_identity.rs`,
+  `src/sponsored_git.rs`, `src/display_ads.rs`, `src/inline_link_ad.rs`,
+  `src/ad_adoption.rs`, `src/ad_expiry_clock.rs`,
+  `src/sponsored_survey_api.rs`, `src/survey_events.rs`, `src/lib.rs`):
+  added deterministic analytics sampling and full-telemetry gates; Axiom and
+  PostHog event denylists; Git remote and workspace proposal targets; project
+  identity marker with local git exclude; sponsored git runner and runtime
+  directory; display-ad placement flags, local hide day, xterm-256 sponsor
+  colours; inline link ad style, request plan and link text; post-click
+  package-install adoption matching; per-impression ad expiry clock; sponsored
+  survey HTTP client and state conversion; survey event sink, card tracker
+  and CLI sender. Gaps: analytics log file and dispatcher, survey exit
+  flush wiring, live ad rendering and TUI ad components remain unported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
