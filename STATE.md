@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 37)
+Updated: 2027-01-01 (latest 38)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 84655 lines in `rs-freebuff/src`.
+- Rust code size: 86535 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -697,6 +697,24 @@ root and push that too. End commit messages with the Codebuff footer.
   message records are JSON values, so JS `Error`-specific redaction paths are
   not represented; `send-message-timer` takes any `ElapsedTimeTracker`
   implementation.
+
+## Slice 38
+- Agent and helper utilities (`src/agent_id_utils.rs`, `src/agent_helpers.rs`,
+  `src/agent_display.rs`, `src/ai_sdk_warnings.rs`, `src/anonymous_id.rs`,
+  `src/recent_projects.rs`, `src/skill_registry.rs`,
+  `src/spawn_agent_matcher.rs`, `src/todos.rs`, `src/ui_constants.rs`,
+  `src/freebuff_agent_selection.rs`, `src/feedback_helpers.rs`,
+  `src/feedback_submission.rs`, `src/agent_dir_trust.rs`, `src/lib.rs`):
+  added simple agent ids; agent status info; agent previews and prompts;
+  AI SDK warning filtering; persistent anonymous ids; recent-projects
+  persistence; skill registry cache; spawn-agent matching and resolution;
+  todo parsing and latest-todos lookup; border and color constants; root
+  agent selection; feedback context and payload building; submission
+  resolution; and `.agents` directory trust store, inventory, printable
+  prompt, notes, and trust decision. Gaps: trust prompt reads stdin
+  synchronously instead of a future; prompt colors use plain ANSI checks;
+  `freebuffCatalogRootAgent` is not ported; registry and selection are
+  library-level with no CLI startup wiring.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
