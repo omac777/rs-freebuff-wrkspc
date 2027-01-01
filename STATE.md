@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 65)
+Updated: 2027-01-01 (latest 66)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 109802 lines in `rs-freebuff/src`.
+- Rust code size: 110371 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1031,6 +1031,16 @@ root and push that too. End commit messages with the Codebuff footer.
   verdict tables, env and MCP rules, false positives, multi-hunk diffs, and
   wire helpers. Gaps: unit tests were compiled but not executed; outcomes are
   not wired into run reports yet.
+
+## Slice 66
+- Offer plan (`src/sponsored_offer_plan.rs`): ported `needs-user:` label
+  validation and annotations, the offer plan from procedure steps, declared
+  credentials and Instant setup, the run-history median and bounded per-step
+  estimate, wire conversion and re-validation, account notice, estimate and
+  elapsed copy, and the progress pill for each proposal state. Added tests for
+  steps, labels, credentials, estimates, wire round-trip, spoofed Instant setup
+  flags and pill states. Gaps: unit tests were compiled but not executed; the
+  plan is not wired into proposal UI or server paths yet.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
