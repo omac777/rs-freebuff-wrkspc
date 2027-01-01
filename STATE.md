@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 49)
+Updated: 2027-01-01 (latest 50)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 99287 lines in `rs-freebuff/src`.
+- Rust code size: 99675 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -870,6 +870,17 @@ root and push that too. End commit messages with the Codebuff footer.
   checks, workspace id lookup, and CLI availability copy. Gaps: Linux probe
   omits the seccomp filter; probe result caching, git probe cache and wrapped
   command refusals remain unported.
+
+## Slice 50
+- Linux seccomp filter and runtime paths (`src/sponsored_linux_seccomp.rs`,
+  `src/sponsored_linux_runtime.rs`, `src/sponsored_containment.rs`,
+  `src/lib.rs`): added classic-BPF instruction assembly for x86_64 and arm64,
+  socket/io_uring refusals, x32 kill arm, little-endian encoding, architecture
+  mapping, Nix store runtime path resolution and Linux runtime roots. The
+  Linux containment probe now writes the filter, maps it to fd 3 and passes
+  `--seccomp 3` to bubblewrap. Focus stays on Linux and macOS. Gaps: seccomp
+  probe runtime was not executed; Windows/WSL paths stay minimal and
+  untested; probe caching and wrapped command refusals remain unported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
