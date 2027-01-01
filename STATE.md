@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 62)
+Updated: 2027-01-01 (latest 63)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 106424 lines in `rs-freebuff/src`.
+- Rust code size: 107815 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1000,23 +1000,30 @@ root and push that too. End commit messages with the Codebuff footer.
   not executed; credential output redaction is not ported yet; these modules
   are not wired into setup or run paths yet.
 
+## Slice 63
+- Credential output redaction (`src/sponsored_run_credentials.rs`): ported
+  placeholder text, cut-marker splitting, exact and encoded spellings,
+  aligned base64 cores, hex and byte-swapped hex needles, whitespace,
+  character-list and hex-dump projections, cut-boundary edge redaction, and
+  deep JSON redaction with the depth marker. Added tests for spellings, cuts,
+  dump forms, overlap, ordinary logs, and deep walking. Gaps: unit tests were
+  compiled but not executed; redaction helpers are not wired into tool output
+  or run paths yet.
+
 ## Next slices
-1. Finish `sponsored-run-credentials` output redaction (exact, edge, projected,
-   hex, base64, URL spellings and deep-object redaction) and add tests for the
-   credential, instant setup and redaction paths.
-2. Port remaining standalone sponsored modules that do not depend on the skill
+1. Port remaining standalone sponsored modules that do not depend on the skill
    format: `sponsored-run-links`, `sponsored-signup-step`, `sponsored-run-prompt`,
    `sponsored-skill-versions`, `sponsored-run-spec-client`, and
    `sponsored-skill-delivery`.
-3. Port the sponsored skill format and checks cluster (`sponsored-skill`,
+2. Port the sponsored skill format and checks cluster (`sponsored-skill`,
    `sponsored-skill-fit-format`, `sponsored-skill-checks`, `sponsored-skill-fit`,
    `sponsored-skill-layer2`, `sponsored-skill-lineage`, and the skill registry).
-4. Catalog apply/selection rules, model store and picker wiring, local
+3. Catalog apply/selection rules, model store and picker wiring, local
    `.agents` agent templates (TypeScript loading is not portable without a JS
    runtime; port any Rust-native replacement), native base2 `handleSteps`
    execution, and custom tool handlers.
-5. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
-6. Session admission, model catalog and picker, hooks, subagents, history and
+4. TUI and slash commands (plain line chat is a stopgap in `main.rs`).
+5. Session admission, model catalog and picker, hooks, subagents, history and
    resume, telemetry and ads.
 
 ## Reference
