@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 25)
+Updated: 2026-12-31 (latest 26)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 69938 lines in `rs-freebuff/src`.
+- Rust code size: 70300 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -557,6 +557,13 @@ root and push that too. End commit messages with the Codebuff footer.
   completion, refund receipt handling), live instance lookup, superseded,
   country-blocked and ended transforms, model-selection reconciliation, and
   refusal carry helpers.
+
+- Instance owner, display formatters, streak line, wordmark
+  (`src/freebuff_instance_owner.rs`, `src/format_display.rs`,
+  `src/lib.rs`): added the legacy instance-owner record, dead local owner
+  detection, legacy dead-owner lookup, and owner forget; ported session unit,
+  elapsed time, timeout, token count, context usage formatters, streak week
+  slots, streak line and bonus note, layout-gated note, and wordmark text.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
