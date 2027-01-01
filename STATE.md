@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 40)
+Updated: 2027-01-01 (latest 41)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 90064 lines in `rs-freebuff/src`.
+- Rust code size: 90940 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -747,6 +747,22 @@ root and push that too. End commit messages with the Codebuff footer.
   for native decoding. Gaps: Sixel rendering still returns no sequence;
   clipboard helpers have no command timeout; survey HTTP is not wired to
   the UI; Codebuff SDK client construction remains unported.
+
+## Slice 41
+- Small CLI utilities (`src/ai_message_id.rs`, `src/project_picker.rs`,
+  `src/yield_to_event_loop.rs`, `src/git.rs`, `src/sponsored_brief.rs`,
+  `src/sponsored_proposal_state.rs`, `src/ad_client_identity.rs`,
+  `src/launcher_update_restart.rs`, `src/freebuff_wordmark.rs`,
+  `src/code_search_summary.rs`, `src/cli_product_funnel.rs`,
+  `src/ad_report.rs`, `src/imported_mcp.rs`, `src/time_format.rs`,
+  `src/lib.rs`): added AI message ids, project-picker visibility, async
+  event-loop yield, git root lookup, pending sponsored brief, proposal block
+  patching, ad device identity, launcher SIGTERM detection, wordmark text,
+  code-search collapsed preview, CLI funnel event shaping, ad report client
+  and validation, imported MCP resolution against `~/.agents/mcp.json`, and
+  reset-time formatting. Gaps: ad reporting is not wired to UI controls;
+  imported MCP uses the keyring vault directly; funnel event capture still
+  needs the analytics host hook.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
