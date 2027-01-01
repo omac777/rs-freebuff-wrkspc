@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 64)
+Updated: 2027-01-01 (latest 65)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 108114 lines in `rs-freebuff/src`.
+- Rust code size: 109802 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1020,11 +1020,23 @@ root and push that too. End commit messages with the Codebuff footer.
   click id shapes, and section rules. Gaps: unit tests were compiled but not
   executed; these inputs are not wired into run or prompt paths yet.
 
+## Slice 65
+- Verified run outcomes (`src/sponsored_run_outcomes.rs`): ported the outcome
+  directive parser, procedure evidence (`requires-credential` names and
+  `mcp-server:` identifiers), skill header scoping, unified diff added-line
+  parser with spans and file cap, Supabase and declared-skill rules for
+  `api_key_issued` and `mcp_installed`, iterative JSON and JSONC fallback MCP
+  scanners, path-only evidence with the file cap, and the event id, metadata,
+  diff args and diff range helpers. Added tests for directives, contracts,
+  verdict tables, env and MCP rules, false positives, multi-hunk diffs, and
+  wire helpers. Gaps: unit tests were compiled but not executed; outcomes are
+  not wired into run reports yet.
+
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
-   `sponsored-skill-versions`, `sponsored-run-spec-client`, and
-   `sponsored-run-prompt`; `sponsored-run-links` and `sponsored-skill-delivery`
-   need the skill format and skill parser first.
+   `sponsored-skill-versions`, and `sponsored-run-prompt`; `sponsored-run-links`,
+   `sponsored-run-spec-client`, and `sponsored-skill-delivery` need the skill
+   format and skill parser first.
 2. Port the sponsored skill format and checks cluster (`sponsored-skill`,
    `sponsored-skill-fit-format`, `sponsored-skill-checks`, `sponsored-skill-fit`,
    `sponsored-skill-layer2`, `sponsored-skill-lineage`, and the skill registry).
