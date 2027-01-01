@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 50)
+Updated: 2027-01-01 (latest 51)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 99675 lines in `rs-freebuff/src`.
+- Rust code size: 99530 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -881,6 +881,17 @@ root and push that too. End commit messages with the Codebuff footer.
   `--seccomp 3` to bubblewrap. Focus stays on Linux and macOS. Gaps: seccomp
   probe runtime was not executed; Windows/WSL paths stay minimal and
   untested; probe caching and wrapped command refusals remain unported.
+
+## Slice 51
+- Pure-Rust seccomp builder (`src/sponsored_linux_seccomp.rs`, `Cargo.toml`,
+  `src/sponsored_containment.rs`): replaced the hand-written BPF assembler
+  with the `uu-linux-kernel-seccomp` crate. The filter still kills wrong
+  architectures and x32 syscalls on x86_64, denies `socket(AF_UNIX, ...)`,
+  `socketpair(..., SOCK_DGRAM, ...)` and `io_uring_setup` with `EPERM`, and
+  allows all other syscalls. `arm64` now returns no filter because the crate
+  supports x86_64 only; focus stays on Linux x86_64 and macOS. Gaps: seccomp
+  probe runtime was not executed; aarch64 containment stays unavailable;
+  probe caching and wrapped command refusals remain unported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
