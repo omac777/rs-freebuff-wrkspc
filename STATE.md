@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 66)
+Updated: 2027-01-01 (latest 67)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 110371 lines in `rs-freebuff/src`.
+- Rust code size: 111707 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1041,6 +1041,17 @@ root and push that too. End commit messages with the Codebuff footer.
   steps, labels, credentials, estimates, wire round-trip, spoofed Instant setup
   flags and pill states. Gaps: unit tests were compiled but not executed; the
   plan is not wired into proposal UI or server paths yet.
+
+## Slice 67
+- Acceptance criteria contract (`src/sponsored_acceptance_criteria.rs`): ported
+  the versioned contract parser with check kinds, evidence method matching and
+  phase rules, review input parsing (legacy, contract, invalid), canonical JSON
+  and SHA-256, criteria summary, title-to-slug ids, plain-language advertiser
+  check mapping for live auth, account creation, config keys, content and path
+  checks, and contract building from advertiser checks. Added tests for valid
+  and invalid contracts, review handling, canonical hash shape, advertiser
+  mapping, slug ids and summaries. Gaps: unit tests were compiled but not
+  executed; the contract is not wired into review or verification paths yet.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
