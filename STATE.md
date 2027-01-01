@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 67)
+Updated: 2027-01-01 (latest 68)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 111707 lines in `rs-freebuff/src`.
+- Rust code size: 112965 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1052,6 +1052,18 @@ root and push that too. End commit messages with the Codebuff footer.
   and invalid contracts, review handling, canonical hash shape, advertiser
   mapping, slug ids and summaries. Gaps: unit tests were compiled but not
   executed; the contract is not wired into review or verification paths yet.
+
+## Slice 68
+- Proposal view model (`src/sponsored_proposal_view.rs`): ported state titles,
+  terminal flags and verdict-waiting rules, step labels, needs-you steps,
+  current step and status line, action kinds and channel controls, overflow
+  menu with optional Accept, destination checks for PR and advertiser links,
+  logo token and route checks, copy fallbacks, setup guide, verification panel,
+  action lists per state, offer-plan parsing, row JSON parsing, minimized card
+  rule, and the one-action lookup. Added tests for state copy, steps, actions,
+  link gates, logo checks, setup and verification panels, menu order, minimized
+  rule, offer plan and JSON rows. Gaps: unit tests were compiled but not
+  executed; the view model is not wired into any surface yet.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
