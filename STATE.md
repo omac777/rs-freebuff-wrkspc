@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 59)
+Updated: 2027-01-01 (latest 60)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 104086 lines in `rs-freebuff/src`.
+- Rust code size: 105264 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -971,6 +971,17 @@ root and push that too. End commit messages with the Codebuff footer.
   needs-user matcher, step count formatting, run spec version and prompt slot
   filling, and verification coverage totals. Gaps: unit tests were compiled
   but not executed; these modules are not wired into callers yet.
+
+## Slice 60
+- Run evidence and funnel metadata (`src/sponsored_run_evidence.rs`,
+  `src/sponsored_run_funnel_builder.rs`,
+  `src/sponsored_run_funnel_metadata.rs`, `src/lib.rs`): ported evidence
+  building and parsing, user verification pending checks, blocker categories,
+  run endings, failure code classification, never-started and funding refusal
+  diagnostics, diagnostic scrubbing, funnel metadata building, and strict and
+  receiver wire validation. Gaps: unit tests were compiled but not executed;
+  the step driver result types are local placeholders and the modules are not
+  wired into report or funnel paths yet.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
