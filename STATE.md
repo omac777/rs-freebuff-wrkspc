@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 48)
+Updated: 2027-01-01 (latest 49)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 98724 lines in `rs-freebuff/src`.
+- Rust code size: 99287 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -860,6 +860,16 @@ root and push that too. End commit messages with the Codebuff footer.
   shape assertions, install refusal copy and refused git subcommands. Gaps:
   wrapped shell command refusal and install-invocation parsing, containment
   probing, CLI capability inspection, and probe caching remain unported.
+
+## Slice 49
+- Sponsored containment probe and CLI capability inspection
+  (`src/sponsored_containment.rs`, `src/sponsored_cli_capability.rs`,
+  `src/lib.rs`): added fixed-path and Nix-only bubblewrap discovery, platform
+  containment probe, Linux/Darwin/WSL surface selection, CLI capability
+  inspection with package manager, framework, Supabase/database boundary
+  checks, workspace id lookup, and CLI availability copy. Gaps: Linux probe
+  omits the seccomp filter; probe result caching, git probe cache and wrapped
+  command refusals remain unported.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
