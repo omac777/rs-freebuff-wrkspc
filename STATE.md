@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 41)
+Updated: 2027-01-01 (latest 42)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 90940 lines in `rs-freebuff/src`.
+- Rust code size: 92130 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -763,6 +763,23 @@ root and push that too. End commit messages with the Codebuff footer.
   reset-time formatting. Gaps: ad reporting is not wired to UI controls;
   imported MCP uses the keyring vault directly; funnel event capture still
   needs the analytics host hook.
+
+## Slice 42
+- Shared common and run-state utilities (`src/xml_utils.rs`,
+  `src/safe_http_url.rs`, `src/mask_emails.rs`, `src/stop_sequence.rs`,
+  `src/uuidv7.rs`, `src/lru_cache.rs`, `src/rate_limit.rs`, `src/tokens.rs`,
+  `src/partial_tool_input.rs`, `src/format_code_search.rs`,
+  `src/object_utils.rs`, `src/path_inside.rs`, `src/levenshtein.rs`,
+  `src/csv_utils.rs`, `src/utc_days.rs`, `src/project_name.rs`,
+  `src/active_run.rs`, `src/exit_cleanly.rs`, `src/lib.rs`): added XML tag
+  parsing, safe HTTP URL checks, linear email masking, stop-sequence
+  buffering, UUIDv7, LRU cache, fixed-window rate limiter, token formatting,
+  partial tool-input preview, code-search output grouping, object helpers,
+  lexical path containment, edit distance, CSV escaping, UTC day math,
+  project-name normalization, active-run ownership and stop policies, and
+  exit cleanup orchestration with a timeout. Gaps: exit cleanup singleton
+  and process exit hook are not wired; active-run handler registration uses
+  a token instead of a closure.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
