@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 57)
+Updated: 2027-01-01 (latest 58)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 103306 lines in `rs-freebuff/src`.
+- Rust code size: 103690 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -953,6 +953,15 @@ root and push that too. End commit messages with the Codebuff footer.
   surface selection, Supabase mode lookup, and the advertiser CTA link with
   token shape checks and `bfcid` replacement. Gaps: unit tests were compiled
   but not executed; these helpers are not wired into UI or server paths yet.
+
+## Slice 58
+- Friction and run summary scrubbing (`src/sponsored_run_friction.rs`,
+  `src/sponsored_run_summary.rs`, `src/lib.rs`): ported the friction tool
+  names, categories, limits, input bounds, tool result objects, detail
+  scrubber, category fallback and report formatting, plus the advertiser
+  summary instruction and summary scrubber. Gaps: unit tests were compiled
+  but not executed; these modules are not wired into tool or server routes
+  yet.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
