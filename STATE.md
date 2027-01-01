@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 72)
+Updated: 2027-01-01 (latest 73)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 117513 lines in `rs-freebuff/src`.
+- Rust code size: 119819 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1111,6 +1111,17 @@ root and push that too. End commit messages with the Codebuff footer.
   message builder, and server warning parser.
 - Added tests for both modules. Gaps: unit tests were compiled but not
   executed; the conversion assessment is not yet wired into the run driver.
+
+## Slice 73
+- Sponsored skill model (`src/sponsored_skill.rs`): ported the skill vocabulary
+  and limits, glob compiler, full `parseSponsoredSkill` validation with every
+  check kind and all cross-field rules, tool release validation and asset
+  lookup, preflight checks, fit ecosystems, version comparison, canonical
+  JSON and SHA-256 hashing, skill directives, procedure rendering, consent
+  view, web surface refusal, tracked link extraction and tracked-link errors.
+  Added tests for parsing, rendering, globs, versions, tracked links, consent
+  view and web refusal. Gaps: unit tests were compiled but not executed; JS
+  regex features not supported by the Rust regex crate fail validation.
 
 ## Next slices
 1. Port remaining standalone sponsored modules: `sponsored-signup-step`,
