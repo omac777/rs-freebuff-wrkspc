@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2026-12-31 (latest 36)
+Updated: 2027-01-01 (latest 37)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 83051 lines in `rs-freebuff/src`.
+- Rust code size: 84655 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -677,6 +677,26 @@ root and push that too. End commit messages with the Codebuff footer.
   (clipboard image/file paths) is not ported; `set_terminal_title` and
   `reset_terminal_title` write to `/dev/tty` and were not run; char widths
   are an approximation without a Unicode width crate.
+
+## Slice 37
+- Helper utilities (`src/arrays.rs`, `src/math.rs`,
+  `src/validation_error_formatting.rs`, `src/validation_error_helpers.rs`,
+  `src/path_helpers.rs`, `src/status_indicator_state.rs`,
+  `src/terminal_gone.rs`, `src/split_mouse_report_guard.rs`,
+  `src/send_message_helpers.rs`, `src/send_message_timer.rs`,
+  `src/sensitive_files.rs`, `src/cli_run_funnel.rs`, `src/log_redaction.rs`,
+  `src/error_log_redaction.rs`, `src/lib.rs`): added range and clamp;
+  validation error formatting and network-error filtering; `~` cwd display
+  and project-relative paths; status indicator state priority; terminal-gone
+  error detection; split mouse-report guard state machine and parser timeout
+  helper; AI shell/error message creation, restored-message sanitizing,
+  auto-collapse, and spawn-agent result check; send-message timer controller
+  with an elapsed-time tracker trait and event sink; sensitive-file filter;
+  CLI run funnel stages; and log redaction plus error log sanitization.
+  Gaps: split mouse-report guard has no renderer input-handler install hook;
+  message records are JSON values, so JS `Error`-specific redaction paths are
+  not represented; `send-message-timer` takes any `ElapsedTimeTracker`
+  implementation.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
