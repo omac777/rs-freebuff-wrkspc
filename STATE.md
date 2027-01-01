@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 38)
+Updated: 2027-01-01 (latest 39)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 86535 lines in `rs-freebuff/src`.
+- Rust code size: 88444 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -715,6 +715,23 @@ root and push that too. End commit messages with the Codebuff footer.
   synchronously instead of a future; prompt colors use plain ANSI checks;
   `freebuffCatalogRootAgent` is not ported; registry and selection are
   library-level with no CLI startup wiring.
+
+## Slice 39
+- Runtime infrastructure (`src/config_dir.rs`, `src/cli_logger.rs`,
+  `src/log_shipper.rs`, `src/fatal_crash_report.rs`, `src/preload_guard.rs`,
+  `src/trace_writer.rs`, `src/connection_monitor.rs`, `src/fingerprint.rs`,
+  `src/auth_token_store.rs`, `src/byok.rs`, `src/freebuff_device_key.rs`,
+  `src/error_log_redaction.rs`, `src/lib.rs`): added config-dir validation
+  and owner-only tightening; JSONL logger with remote and Axiom payload
+  shaping; client log buffer and environment shipping rules; fatal crash
+  report build, record, and stale-aware read; foreign-preload detection;
+  per-step trace writer; connection monitor state, listeners, and adaptive
+  delay calculations; native fingerprint with legacy fallback; secret-store
+  abstraction and cache; BYOK selection and formatting helpers; and CLI
+  device-key request header wrappers. Gaps: logger analytics/Axiom dispatch,
+  log HTTP sender/timer, connection timer loop, and OS keychain backend are
+  host hooks; fingerprint JSON fields are an approximation without optional
+  system packages; BYOK credential resolution is not wired.
 
 ## Next slices
 1. Catalog apply/selection rules, model store and picker wiring, local
