@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 110)
+Updated: 2027-01-02 (latest 111)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 156101 lines in `rs-freebuff/src`.
+- Rust code size: 156413 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,18 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 111
+- Added the real `DefaultSponsoredRunDeps` bundle in `src/sponsored_run.rs`
+  with the network, auth and account email reads, platform and execution
+  surface, containment, local target, receipt and outbox stores, in-flight
+  port, friction and package resolve calls. Added the process-wide instance
+  helpers (`sponsored_run_for`, `current_sponsored_run`,
+  `set_sponsored_run_instance`), the startup flush on a new instance when a
+  runtime is active, and the foreign outbox key scan. Made the in-flight key
+  store cloneable. Gaps: no tests for the default bundle or globals yet; the
+  foreign outbox replay loop, turn start, account step, step checks and
+  override tools remain open.
 
 ## Slice 110
 - Added `SponsoredRun` support calls in `src/sponsored_run.rs`:
