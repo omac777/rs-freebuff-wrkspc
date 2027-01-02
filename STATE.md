@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 103)
+Updated: 2027-01-02 (latest 104)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 154612 lines in `rs-freebuff/src`.
+- Rust code size: 154664 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,15 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 104
+- Added the CLI step check input and default context builder
+  (`SponsoredCliStepCheckInput`, `sponsored_cli_step_check_context`) to
+  `src/sponsored_run.rs`: captures the baseline before the first segment and
+  builds a POSIX local step check context with optional credential and
+  sign-up callbacks. Gaps: tests were not added for this thin wrapper; the
+  `SponsoredRun` class, its dependency bundle, override tool wiring, global
+  instance and outbox replay helpers are still open.
 
 ## Slice 103
 - Added the bench-v2 snapshot data module (`src/agentic_bench_v2_snapshot_data.rs`)
