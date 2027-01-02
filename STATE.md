@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 93)
+Updated: 2027-01-02 (latest 94)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 146412 lines in `rs-freebuff/src`.
+- Rust code size: 147339 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,23 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 94
+- Started porting the CLI sponsored run (`src/sponsored_run.rs`): helper layer
+  only for now. Ported diagnostic cause capping, consent and snapshot types,
+  run phase, outcome and turn-result types, durable terminal report shape and
+  payload, retry and refusal rules, task evidence selection, change and undo
+  briefs, verdict notice, path containment with symlink resolution, read and
+  write guards, CLI execution surface, model event and chunk checks, the model
+  event tap wrapper, connected credential saving to the project env file, and
+  the terminal-report and last-run private stores. Added path decision message
+  helper, serde deserialization for proposal steps and state updates, and
+  tests for diagnostics, evidence, briefs, notices, model event checks,
+  surfaces and report payloads. Gaps: unit tests were compiled but not
+  executed; the `SponsoredRun` object, the SDK tool overrides, the step-check
+  context and default deps, the global instance and outbox replay functions
+  are not ported yet. Proposal step state parsing now also deserializes
+  `needs_you` from persisted JSON, matching the proposal view parser.
 
 ## Slice 93
 - Ported the CLI proposal Accept flow (`src/sponsored_proposal_accept.rs`):
