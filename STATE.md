@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 87)
+Updated: 2027-01-02 (latest 88)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 135196 lines in `rs-freebuff/src`.
+- Rust code size: 139104 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1298,6 +1298,24 @@ root and push that too. End commit messages with the Codebuff footer.
   context, slugs, frame messages and event payloads. Gaps: unit tests were
   compiled but not executed; Gravity frame DOM wiring is not ported because the
   UI layer is not present; the composer intent scheduler is not ported yet.
+
+## Slice 88
+- More ads modules: ported Android ad-signal consent (`src/android_ad_signals.rs`),
+  Buffy bubble placements and Pacific session ids (`src/buffy_bubble.rs`),
+  saved Buffy ad snapshot validation and link expiry (`src/buffy_history.rs`),
+  post-click return report parsing, watcher state machine and ack gate
+  (`src/click_return.rs`), composer intent pacing scheduler
+  (`src/composer_intent_scheduler.rs`), first-party view-ack headers, outcomes,
+  registry and retry transport (`src/first_party_view_ack.rs`), agentic offer
+  request/response schemas and repo facts (`src/agentic_offer.rs`), web
+  worktree command parsing and capability detection (`src/web_agentic_offer.rs`),
+  and inline/dock/panel/partner text layout (`src/inline_ad_layout.rs`). Added
+  tests for consent, session days, snapshot rules, report validation, headers,
+  capabilities and layout. Gaps: unit tests were compiled but not executed; the
+  DOM bindings for click return and frame are not ported; the inline layout
+  uses character widths instead of full grapheme segmentation; the
+  first-party transport does not set request keepalive. The composer intent
+  scheduler uses Tokio timers and the GUI is not wired yet.
 
 ## Next slices
 1. Finish the remaining skill support modules and declarations.
