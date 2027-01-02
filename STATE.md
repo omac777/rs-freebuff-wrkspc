@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 102)
+Updated: 2027-01-02 (latest 103)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 154127 lines in `rs-freebuff/src`.
+- Rust code size: 154612 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,18 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 103
+- Added the bench-v2 snapshot data module (`src/agentic_bench_v2_snapshot_data.rs`)
+  with the copied snapshot JSON at `assets/agentic-bench-v2-snapshots.json`,
+  loaded through `include_str!` and parsed into `BenchSnapshots`. Added serde
+  to the snapshot types. Finished the bench planner
+  (`src/agentic_bench_plan.rs`): static cells over the pool and three OSes,
+  cached oracle labels, smoke and full live cells, environment sampling,
+  live refusals, desktop shards, stratified picks, Lab batch chunking with
+  pinned repository specs, estimates and wall minutes. Added compile-only
+  tests for snapshots and the smoke plan. Gaps: tests were compiled but not
+  executed; the snapshot JSON is a copied data asset, not rewritten text.
 
 ## Slice 102
 - Ported the bench-v2 pool (`src/agentic_ad_lab_bench_v2.rs`): the 66 entries
