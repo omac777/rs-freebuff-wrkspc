@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 82)
+Updated: 2027-01-02 (latest 83)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 128163 lines in `rs-freebuff/src`.
+- Rust code size: 129364 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1227,10 +1227,22 @@ root and push that too. End commit messages with the Codebuff footer.
   run-spec refusal, package floors, conversion gating, and header/fit helper
   predicates. Gaps: unit tests were compiled but not executed.
 
+## Slice 83
+- Sponsored step driver (`src/sponsored_step_driver.rs`): ported skill
+  selection by procedure and by run reference, the step walk with per-step and
+  per-run fix budgets, user steps, blocked/not-reached states and the final
+  re-check after later fixes, the in-turn loop with redacted command output,
+  closing report and friction reporting, the preflight over `requirements.os`
+  and preflight checks (including the facts-only route), preflight refusal
+  kind detection, fix/report prompts, diagnostics and card states. Added tests
+  for passing steps, blocked steps with fixes, OS preflight refusal, prompts
+  and diagnostics. Gaps: unit tests were compiled but not executed; no live
+  prompt comparison against the TypeScript output was run.
+
 ## Next slices
 1. Finish the remaining skill support modules and declarations.
-2. Port the run wiring that now has its dependencies in place:
-   `sponsored-step-driver`.
+2. List the unported modules under `common/src/ads` and
+   `cli/src/utils/sponsored-*.ts` and port them in dependency order.
 3. Port the remaining standalone ads modules (`sponsored-conversion` is done;
    list the unported ones from `common/src/ads` before starting).
 4. Catalog apply/selection rules, model store and picker wiring, local
