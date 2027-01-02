@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 95)
+Updated: 2027-01-02 (latest 96)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 148486 lines in `rs-freebuff/src`.
+- Rust code size: 149368 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,18 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 96
+- Ported the Agentic Ads Lab batch module (`src/agentic_ad_lab_batch.rs`):
+  batch input parsing with strict keys, repository id checks and run bounds,
+  the ten Lab environments with their exact setup and probe shell scripts
+  (nvm, mise, volta, fnm, asdf, no-node, PEP 668, uv-only and the
+  package.json collision writer/probe), probe collision detection, batch
+  summaries with tier, cause, step-reached and collision counts, and the
+  ordered slot selector. Moved the `LabRunGrade` type here and re-exported it
+  from the trace module. Added compile-only tests for summaries, probes, slots,
+  input bounds and environment scripts. Gaps: tests were compiled but not
+  executed; the shell scripts were not run through `bash -n` or executed.
 
 ## Slice 95
 - Ported the Agentic Ads Lab schemas and helpers (`src/agentic_ad_lab.rs`):
