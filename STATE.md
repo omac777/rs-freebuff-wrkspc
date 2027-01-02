@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 108)
+Updated: 2027-01-02 (latest 109)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 155647 lines in `rs-freebuff/src`.
+- Rust code size: 156016 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,18 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 109
+- Added `SponsoredRun` turn ending in `src/sponsored_run.rs`: `compute_started`
+  with the in-flight record and ordered running report, `settle_turn` and the
+  verdict flow from edit receipts and step results, delivered, partial edits
+  and no edits outcomes with briefs, snapshot updates and evidence, and
+  `interrupt` with its notice and outcome type. Connected the accept
+  spec-invalid path to settle so it reports the failure through the outbox.
+  Flush now waits for the running report task before processing. Gaps: no
+  tests for settle or interrupt yet; account step dispose is not wired because
+  its deps are not sendable yet; turn start, step driver, account answer and
+  grant expiry timer remain.
 
 ## Slice 108
 - Added the terminal report outbox layer to `SponsoredRun` in
