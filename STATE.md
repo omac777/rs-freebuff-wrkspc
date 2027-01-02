@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 100)
+Updated: 2027-01-02 (latest 101)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 151784 lines in `rs-freebuff/src`.
+- Rust code size: 152663 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,15 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 101
+- Ported the bench-v1 pool and batch comparison (`src/agentic_ad_lab_bench.rs`):
+  the 25 pinned repositories with their facets, specs and rename lookups,
+  per-repository tallies, facet breakdown rows, and batch comparison with
+  missing, added, unpinned, environment, signup and ungraded reasons plus
+  per-repository change verdicts. Added compile-only tests for the pool,
+  facet breakdown, comparison pass, regression and incomparable cases. Gaps:
+  tests were compiled but not executed.
 
 ## Slice 100
 - Ported the bench planner types and helpers (`src/agentic_bench_plan.rs`):
