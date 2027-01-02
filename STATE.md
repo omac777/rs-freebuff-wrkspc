@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 92)
+Updated: 2027-01-02 (latest 93)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 144510 lines in `rs-freebuff/src`.
+- Rust code size: 146412 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,25 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 93
+- Ported the CLI proposal Accept flow (`src/sponsored_proposal_accept.rs`):
+  card preconditions, consent-name check, busy marking and clearing, preview
+  and funded accept through the run trait, chat-epoch/auth-token/project-root
+  session checks, live-card recheck after preview, `chat-changed` interrupt on
+  a changed session, `procedure_changed` refusal without retry, and system
+  messages. Ported the CLI proposal REST transport
+  (`src/sponsored_proposal_api.rs`): procedure SHA-256, base URL resolution,
+  tolerant fetch with present/absent/unavailable, proposal row validation,
+  dismiss/report/display/prefs calls, refusal code-to-sentence mapping and
+  upstream refusal parsing, detailed call/GET helpers, preview validation,
+  funded Accept binding and grant checks, state and friction reports, strict
+  Instant setup grant parsing, package resolve with cancellation, and the
+  agentic offer request. Made the repo-name normalizer public. Added tests for
+  SHA-256, row validation, refusal mapping, grant binding, preview validation,
+  grant strictness and Accept body fields. Gaps: unit tests were compiled but
+  not executed; no network request was made; the API client is not wired into
+  the proposal poller, run service or account step yet.
 
 ## Slice 92
 - Ported the CLI account step (`src/sponsored_account_step.rs`): held
