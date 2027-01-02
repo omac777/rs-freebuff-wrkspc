@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 78)
+Updated: 2027-01-02 (latest 79)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 124201 lines in `rs-freebuff/src`.
+- Rust code size: 125710 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1178,9 +1178,24 @@ root and push that too. End commit messages with the Codebuff footer.
   unit tests were compiled but not executed; token splitting uses Rust
   whitespace rules rather than JavaScript `\s`.
 
+## Slice 79
+- Layer 2 skills (`src/sponsored_skill_layer2.rs`): ported Layer 2 source
+  validation (slug, HTTPS URLs, tracked signup link, npm and PyPI packages,
+  env keys, instant-setup endpoint with canonical URL transform, simple
+  conversion definitions, verify checks, consent, strict keys), source
+  normalization, slug and label helpers, stored product handling, deterministic
+  format-1 skill compilation (runtimes, packages, verify/SDK/env/secret checks,
+  agent and user steps, outcomes, instant setup, conversion), and the build
+  flow with recorded releases, skill parse validation, instant-setup directive
+  guard, and tracked-link check. Added tests for compile output, schema
+  failures, credentials, verify checks, conversions, releases, and instant
+  setup cases. Gaps: unit tests were compiled but not executed; regex-pattern
+  verification uses the Rust regex crate, so JavaScript-only syntax is not
+  accepted; zod issue messages are approximated rather than copied verbatim.
+
 ## Next slices
-1. Finish the sponsored skill cluster: `sponsored-skill-layer2` and skill
-   declarations.
+1. Finish the sponsored skill declarations and remaining skill support
+   modules.
 2. Port the run wiring that now has its dependencies in place:
    `sponsored-run-prompt`, `sponsored-run-links`, `sponsored-run-spec-client`,
    `sponsored-skill-delivery`, `sponsored-skill-client-support` and
