@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 91)
+Updated: 2027-01-02 (latest 92)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 143228 lines in `rs-freebuff/src`.
+- Rust code size: 144510 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,21 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 92
+- Ported the CLI account step (`src/sponsored_account_step.rs`): held
+  credentials with redaction, refusal and saved lines, the account asks and
+  answers, the step state machine for Instant setup, sign-up links, `{email}`
+  prefill consent, credential forms with refusal retries, deadlines and
+  disposal, and the deps traits. Ported the run exit hook
+  (`src/sponsored_run_exit.rs`): interrupt the current run with a signal
+  reason and return its notice. Added tests for unavailable steps, credential
+  refusal and save, sign-up and prefill flows, deadlines, disposal, refusal
+  copy, email checks, and the exit hook. Gaps: unit tests were compiled but
+  not executed; the account step is not wired into a live run, tool, chat UI
+  or browser opener; Instant setup deps are supplied by the caller; the exit
+  hook takes the current run as a parameter because the run driver is not
+  ported yet.
 
 ## Slice 91
 - Ported the ads lab run module (`src/agentic_ad_lab_run.rs`): mirrored turn
