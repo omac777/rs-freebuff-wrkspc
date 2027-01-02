@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 94)
+Updated: 2027-01-02 (latest 95)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 147339 lines in `rs-freebuff/src`.
+- Rust code size: 148486 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,24 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 95
+- Ported the Agentic Ads Lab schemas and helpers (`src/agentic_ad_lab.rs`):
+  Lab ad parsing with strict keys and trims, draft campaign publish input
+  with daily cap and country targeting checks, lab and batch selections,
+  secret answer parsing, repository name normalization and pinned repository
+  specs. Ported the Desktop handoff (`src/agentic_ad_lab_desktop.rs`):
+  validated test reference URL build and parse. Ported the run trace
+  (`src/agentic_ad_lab_trace.rs`): event-to-entry folding, clipping, verdict
+  line and Markdown rendering with fenced blocks and step checks. Ported the
+  bench language families (`src/agentic_bench_families.rs`) and bench snapshot
+  types with Windows newline rewriting (`src/agentic_bench_snapshot.rs`).
+  Added compile-only tests for parsing, selections, secrets, repository names,
+  handoff URLs, trace folding and Markdown, language families and snapshots.
+  Gaps: tests were compiled but not executed; the lab batch, bench v1/v2
+  pools, bench plan/oracle/receipt modules, skill maker module and the bench
+  snapshot JSON data are not ported yet. The Lab run grade type lives in the
+  trace module until the batch module is ported.
 
 ## Slice 94
 - Started porting the CLI sponsored run (`src/sponsored_run.rs`): helper layer
