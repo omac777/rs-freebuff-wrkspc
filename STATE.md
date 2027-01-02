@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 98)
+Updated: 2027-01-02 (latest 99)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 150353 lines in `rs-freebuff/src`.
+- Rust code size: 150840 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,18 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 99
+- Ported the Agentic Ads Lab skill module (`src/agentic_ad_lab_skill.rs`):
+  maker input parsing with trimmed names and goals, HTTPS URL checks without
+  credentials, framework and UUID checks, save input parsing with a nullable
+  campaign id, the research, version, campaign, brief, catalog and make-result
+  types, the procedure hash, version builder, ad-from-skill copy with the
+trimmed advertiser name, module source with path and lock line, and the
+  registry entry with camel-cased id and sanitized version. Added compile-only
+  tests for parsing, registry names, module source, ad copy and hashes. Gaps:
+  tests were compiled but not executed; the pretty JSON in the module source
+  uses `serde_json` key order, which may differ from the JS object order.
 
 ## Slice 98
 - Ported the bench static oracle (`src/agentic_bench_oracle.rs`):
