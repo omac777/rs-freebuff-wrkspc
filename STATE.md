@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 85)
+Updated: 2027-01-02 (latest 86)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 130719 lines in `rs-freebuff/src`.
+- Rust code size: 133541 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1262,6 +1262,26 @@ root and push that too. End commit messages with the Codebuff footer.
   tests for active time, surface pairing, deadlines, price bounds, policy
   admission, and request serialization. Gaps: unit tests were compiled but
   not executed; schema error messages are approximate.
+
+## Slice 86
+- Ad placement inventory and guards: ported placement aliases and retired
+  placements (`src/placement_aliases.rs`, `src/retired_placements.rs`), Buffy
+  placement ids (`src/buffy_placements.rs`), native iOS/Android and mobile
+  classification (`src/ios_placements.rs`, `src/android_placements.rs`,
+  `src/mobile_placements.rs`), Desktop/Web placement mirrors and campaign
+  target inheritance (`src/web_desktop_placements.rs`), display-ad serving
+  gate (`src/display_ad_serving.rs`), the placements registry, slot labels,
+  metrics, statuses and daily-cap ladder (`src/placement_registry.rs`),
+  placement surface/targeting classification (`src/placement_surfaces.rs`),
+  agentic placement keys, pool contract and sponsor name
+  (`src/agentic_placements.rs`, `src/agentic_pool.rs`,
+  `src/agentic_sponsor_name.rs`), accent span markup (`src/accent_span.rs`),
+  ad-event hygiene (`src/ad_event_hygiene.rs`), partner brand colours
+  (`src/partner_brand.rs`), billboard shapes/assets/caps (`src/billboard.rs`),
+  and placement description limits (`src/placement_description.rs`). Added
+  tests for aliases, registry shape, label rules, targeting, billboard
+  selection and description limits. Gaps: unit tests were compiled but not
+  executed; the inline-ad-layout module is not ported yet.
 
 ## Next slices
 1. Finish the remaining skill support modules and declarations.
