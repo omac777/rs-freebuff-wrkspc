@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 84)
+Updated: 2027-01-02 (latest 85)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 130233 lines in `rs-freebuff/src`.
+- Rust code size: 130719 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1251,6 +1251,17 @@ root and push that too. End commit messages with the Codebuff footer.
   and rejection, optional fields, foundation admission waves, user-agent
   diagnostics, and procedure retirement. Gaps: unit tests were compiled but
   not executed.
+
+## Slice 85
+- Sponsored compute contract (`src/sponsored_compute_contract.rs`): ported the
+  Accept surfaces and request shape, accept surface/row pairing rules (with
+  the Windows floor arm), active-time metering and window checks, run and
+  sweep deadlines, the await-user and wait-interval state constants, the
+  compute grant and policy shapes, acceptance price parsing, campaign list
+  parsing and admission, and server policy reading from the environment. Added
+  tests for active time, surface pairing, deadlines, price bounds, policy
+  admission, and request serialization. Gaps: unit tests were compiled but
+  not executed; schema error messages are approximate.
 
 ## Next slices
 1. Finish the remaining skill support modules and declarations.
