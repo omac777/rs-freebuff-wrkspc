@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 79)
+Updated: 2027-01-02 (latest 80)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 125710 lines in `rs-freebuff/src`.
+- Rust code size: 126528 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1193,11 +1193,23 @@ root and push that too. End commit messages with the Codebuff footer.
   verification uses the Rust regex crate, so JavaScript-only syntax is not
   accepted; zod issue messages are approximated rather than copied verbatim.
 
+## Slice 80
+- Run prompt and spec builder (`src/sponsored_run_prompt.rs`): ported the
+  shared task framing, context heading, scope guidance, report text, deferred
+  signup texts, install-tool line, in-place/worktree/CLI/web guidance, lockfile
+  restore commands, surface and deferred-signup decisions, the long prompt
+  template, Layer 1 frame and prompt template, the procedure view for Layer 2
+  models, task context rendering, conversion-check stripping, and the run spec
+  builder with procedure hash, declared packages, and Layer 2 frame selection.
+  Added tests for surface prompts, install-tool replacement, deferred signup,
+  Layer 2 view/spec, free-text spec, context rendering and conversion
+  stripping. Gaps: unit tests were compiled but not executed; no live prompt
+  comparison against the TypeScript output was run.
+
 ## Next slices
-1. Finish the sponsored skill declarations and remaining skill support
-   modules.
+1. Finish the remaining skill support modules and declarations.
 2. Port the run wiring that now has its dependencies in place:
-   `sponsored-run-prompt`, `sponsored-run-links`, `sponsored-run-spec-client`,
+   `sponsored-run-links`, `sponsored-run-spec-client`,
    `sponsored-skill-delivery`, `sponsored-skill-client-support` and
    `sponsored-step-driver`.
 3. Port the remaining standalone ads modules (`sponsored-conversion` is done;
