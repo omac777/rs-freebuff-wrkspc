@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 90)
+Updated: 2027-01-02 (latest 91)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 142084 lines in `rs-freebuff/src`.
+- Rust code size: 143228 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,20 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 91
+- Ported the ads lab run module (`src/agentic_ad_lab_run.rs`): mirrored turn
+  prompt pieces, task context bounding and excerpts, system prompt sections,
+  account-step questions, credential and reply notes, and tool description.
+  Ported the CLI edit receipts module (`src/sponsored_receipts.rs`): snapshot
+  read and refusal, edit recorder with first-before and latest-after snapshots,
+  ledger read and write, added-line multiset spans, receipt outcomes, guarded
+  undo, and the private file store. Added tests for lockfile checks, context,
+  prompt order, install bullet swap, credential states, reply quoting, added
+  lines, outcomes, undo, recorder flow and run id validation. Gaps: unit tests
+  were compiled but not executed; receipts are not wired into tool overrides
+  yet; the in-flight sweep still uses a callback instead of this receipts store;
+  the lab prompt is not wired into a run flow.
 
 ## Slice 90
 - More sponsored and ads modules: ported ad expiry limits and helpers
