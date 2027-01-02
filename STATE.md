@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 104)
+Updated: 2027-01-02 (latest 105)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 154664 lines in `rs-freebuff/src`.
+- Rust code size: 154937 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,18 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 105
+- Began the `SponsoredRun` class in `src/sponsored_run.rs`: the
+  `SponsoredRunDeps` async trait, prepared review state, consent review
+  outcome, default review task, and the run shell with root, idle, state,
+  listener subscribe and unsubscribe, availability, and the full
+  `consent_for` preview flow with target checks, run id reuse for the same
+  proposal and procedure hash, and consent fields. Added headline and body
+  to the Rust `SponsoredProposal` type. Gaps: no tests yet for the class;
+  `accept`, turn start, settle, interrupt, undo, reports, outbox retry, the
+  dependency bundle, override tools, global instance and outbox replay are
+  still open. The active run state is only a settled flag until `accept`.
 
 ## Slice 104
 - Added the CLI step check input and default context builder
