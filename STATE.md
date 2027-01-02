@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 77)
+Updated: 2027-01-01 (latest 78)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 123191 lines in `rs-freebuff/src`.
+- Rust code size: 124201 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1166,9 +1166,21 @@ root and push that too. End commit messages with the Codebuff footer.
   unit tests were compiled but not executed; JS number parsing covers common
   numeric forms, not every JavaScript numeric literal.
 
+## Slice 78
+- Declared installs (`src/sponsored_declared_installs.rs`): ported the declared
+  package type, package list validation for npm and PyPI with exact version
+  checks and duplicate rejection, procedure-hash package lookup, npm and Python
+  install subdirectory validation, canonical install commands, refusal text,
+  wheel-only refusal text, and the install command evaluator. The evaluator
+  covers npm, pnpm and bun, pip and venv launchers, and uv pip/uv add, and keeps
+  the `skill_unresolved` and `install_tool` options. Added tests for parsing,
+  canonical commands, npm decisions and Python wheel-only decisions. Gaps:
+  unit tests were compiled but not executed; token splitting uses Rust
+  whitespace rules rather than JavaScript `\s`.
+
 ## Next slices
-1. Finish the sponsored skill cluster: `sponsored-skill-layer2`, skill
-   declarations, and `sponsored-declared-installs`.
+1. Finish the sponsored skill cluster: `sponsored-skill-layer2` and skill
+   declarations.
 2. Port the run wiring that now has its dependencies in place:
    `sponsored-run-prompt`, `sponsored-run-links`, `sponsored-run-spec-client`,
    `sponsored-skill-delivery`, `sponsored-skill-client-support` and
