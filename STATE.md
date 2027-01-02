@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 112)
+Updated: 2027-01-02 (latest 113)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 156523 lines in `rs-freebuff/src`.
+- Rust code size: 156651 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,14 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 113
+- Added `OwnedSponsoredStepCheckContext` and the command runner type alias
+  in `src/sponsored_step_check_context.rs`, plus `SponsoredRun::step_check_context`
+  in `src/sponsored_run.rs`. The context captures its baseline at build time,
+  reads held credential names from the live run, and reports signup as not
+  confirmed until the account step is ported. Gaps: the command runner needs
+  the terminal override to be wired later; no tests for the owned context yet.
 
 ## Slice 112
 - Added `SponsoredRun::step_driver` in `src/sponsored_run.rs`: drives the
