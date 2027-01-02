@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 89)
+Updated: 2027-01-02 (latest 90)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 140713 lines in `rs-freebuff/src`.
+- Rust code size: 142084 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,20 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 90
+- More sponsored and ads modules: ported ad expiry limits and helpers
+  (`src/ad_expiry.rs`), local dev campaign env checks
+  (`src/local_agentic_test.rs`), the per-turn agentic offer request builder and
+  ask flow (`src/sponsored_offer.rs`), proposal card controls with ordering and
+  token checks (`src/sponsored_proposal_control.rs`), and in-flight run records,
+  tolerant parsing, pid checks, directory stores and the boot sweep
+  (`src/sponsored_run_inflight.rs`). Added tests for expiry, campaign rules,
+  offer request shaping, control ordering and sweep filtering. Gaps: unit tests
+  were compiled but not executed; the offer deps trait is not wired into the
+  chat loop; the in-flight receipt count is supplied by a callback because the
+  CLI receipts store is not ported yet; the in-flight memory port does not
+  mutate records.
 
 ## Slice 89
 - More sponsored run modules: ported the `install_package` tool (`src/sponsored_install_tool.rs`: input parsing, project detection, canonical
