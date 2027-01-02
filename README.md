@@ -15,16 +15,16 @@ Reference commit: `557551eebfd37cf835771e5cf392fe6c9bed65ed`.
 
 ## Progress dashboard
 
-Updated: 2027-01-02 (slice 107)
+Updated: 2027-01-02 (slice 108)
 
 | Measure | Current |
 | --- | --- |
 | Rust source files | 443 |
-| Rust source lines | 155374 |
+| Rust source lines | 155647 |
 | Reference non-test TypeScript files | 1,580 |
 | Reference non-test TypeScript lines | 318,510 |
 | Rough line coverage | about 38% |
-| Completed slices | 107 |
+| Completed slices | 108 |
 
 The line percentage is an estimate. Rust files do not map one-to-one to
 reference files. The count includes embedded prompts and tests.
