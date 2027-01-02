@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-01 (latest 76, saved)
+Updated: 2027-01-01 (latest 77)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 122728 lines in `rs-freebuff/src`.
+- Rust code size: 123191 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1154,10 +1154,21 @@ root and push that too. End commit messages with the Codebuff footer.
   but not executed; manifest sorting uses byte order rather than localeCompare,
   and JS-only regex syntax is not supported by the Rust regex crate.
 
+## Slice 77
+- Sponsored skill registry and lineage (`src/sponsored_skill_registry.rs`,
+  `src/sponsored_skill_lineage.rs`): ported the shipped skill registry
+  (lookup by key, sorted versions, latest, resolve by id or id@version, and
+  the procedure-hash index). The public snapshot ships no skills, so the
+  built-in list is empty; the same functions also take an explicit skill list.
+  Ported contract comparison, non-major lineage checks with JS-style major
+  parsing, and the offer procedure match (same, lineage or none). Added tests
+  for registry lookups, contract checks, lineage and offer matching. Gaps:
+  unit tests were compiled but not executed; JS number parsing covers common
+  numeric forms, not every JavaScript numeric literal.
+
 ## Next slices
-1. Finish the sponsored skill cluster: `sponsored-skill-lineage`,
-   `sponsored-skill-layer2`, the skill registry and declarations, and
-   `sponsored-declared-installs`.
+1. Finish the sponsored skill cluster: `sponsored-skill-layer2`, skill
+   declarations, and `sponsored-declared-installs`.
 2. Port the run wiring that now has its dependencies in place:
    `sponsored-run-prompt`, `sponsored-run-links`, `sponsored-run-spec-client`,
    `sponsored-skill-delivery`, `sponsored-skill-client-support` and
