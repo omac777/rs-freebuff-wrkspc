@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 109)
+Updated: 2027-01-02 (latest 110)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 156016 lines in `rs-freebuff/src`.
+- Rust code size: 156101 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,15 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 110
+- Added `SponsoredRun` support calls in `src/sponsored_run.rs`:
+  `flush_pending_reports`, `resolve_package` with the owned resolve request
+  type, and background `report_friction`. Expanded the run deps trait with
+  friction reporting and package resolve methods and their availability
+  flags. Gaps: no tests for these calls yet; the default deps bundle, turn
+  start, account step answer and storage, step checks and override tools,
+  global instance and foreign outbox replay remain open.
 
 ## Slice 109
 - Added `SponsoredRun` turn ending in `src/sponsored_run.rs`: `compute_started`
