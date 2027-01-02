@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 88)
+Updated: 2027-01-02 (latest 89)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 139104 lines in `rs-freebuff/src`.
+- Rust code size: 140713 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,22 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 89
+- More sponsored run modules: ported the `install_package` tool (`src/sponsored_install_tool.rs`: input parsing, project detection, canonical
+  commands, resolver outcome mapping and the single/list install flow),
+  the terminal sponsored agent prompt and definition narrowing
+  (`src/sponsored_agent.rs`), CLI availability memoization
+  (`src/sponsored_availability.rs`), the per-run `report_friction` tool
+  (`src/sponsored_friction_tool.rs`), the `request_sponsored_signup` tool
+  definition (`src/sponsored_signup_tool.rs`), the empty public bench-receipt
+  stand-in (`src/sponsored_skill_receipts.rs`), and strict validation for
+  Supabase invitation event requests (`src/supabase_invitation_events.rs`).
+  Added tests for input parsing, command building, resolver outcomes, friction
+  caps, availability copy, prompt order and event validation. Gaps: unit tests
+  were compiled but not executed; the install tool does not run commands in a
+  real sandbox and its async probe is supplied by the caller; `install_package`
+  and `request_sponsored_signup` are not registered in the runtime yet.
 
 ## Next slices
 1. Finish the remaining skill support modules and declarations.
