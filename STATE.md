@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 99)
+Updated: 2027-01-02 (latest 100)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 150840 lines in `rs-freebuff/src`.
+- Rust code size: 151784 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,19 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 100
+- Ported the bench planner types and helpers (`src/agentic_bench_plan.rs`):
+  the plan, cell, batch, shard and estimate types, planner limits, surface
+  choice, label hash, deterministic hash ordering and cell ids. Ported bench
+  receipts (`src/agentic_bench_receipt.rs`): cell outcome folding, own
+  verdicts with mismatches, family pass checks, pass-rate floor and infra
+  notes, the two-proportion drop z, regression comparison, receipt building,
+  verdict Markdown and the body replacement helper. Added lowercase serde to
+  the oracle cell result enum. Added compile-only tests for helpers, receipts,
+  comparisons and Markdown. Gaps: tests were compiled but not executed;
+  `plan_bench` is not ported yet because the bench-v2 pool and snapshots are
+  not ported.
 
 ## Slice 99
 - Ported the Agentic Ads Lab skill module (`src/agentic_ad_lab_skill.rs`):
