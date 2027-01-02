@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 83)
+Updated: 2027-01-02 (latest 84)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 129364 lines in `rs-freebuff/src`.
+- Rust code size: 130233 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1238,6 +1238,19 @@ root and push that too. End commit messages with the Codebuff footer.
   for passing steps, blocked steps with fixes, OS preflight refusal, prompts
   and diagnostics. Gaps: unit tests were compiled but not executed; no live
   prompt comparison against the TypeScript output was run.
+
+## Slice 84
+- Sponsored capability, delivery diagnostics and procedure retirement
+  (`src/sponsored_capability.rs`, `src/sponsored_delivery_diagnostics.rs`,
+  `src/sponsored_procedure_retirement.rs`): ported the capability schemas
+  (strict local target, execution and cloud worktree parsing), runtime and
+  framework lists, Supabase foundation stack/wave admission, capability
+  inspection parsing, the delivery diagnostics fields (client claims only),
+  and the free-text procedure retirement errors and authoring rule. Added
+  `Serialize` for `SponsoredLocalTarget`. Added tests for schema acceptance
+  and rejection, optional fields, foundation admission waves, user-agent
+  diagnostics, and procedure retirement. Gaps: unit tests were compiled but
+  not executed.
 
 ## Next slices
 1. Finish the remaining skill support modules and declarations.
