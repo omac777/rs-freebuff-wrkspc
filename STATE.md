@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 96)
+Updated: 2027-01-02 (latest 97)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 149368 lines in `rs-freebuff/src`.
+- Rust code size: 149763 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,16 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 97
+- Ported the bench environment axis (`src/agentic_bench_env.rs`):
+  `BenchEnvironment`, `BenchSetup`, `BENCH_HEALED_TOOLCHAINS`, the 27 Lab
+  and Desktop environments in order with the exact setup scripts (POSIX
+  managers, PATH stripping, PowerShell nvm, Store Python aliases, Unicode,
+  OneDrive and long paths, macOS cases), toolchain hides, the root
+  package.json flag, key lookup and default environment choice. Added
+  compile-only tests for keys, defaults, hides, flags and scripts. Gaps:
+  tests were compiled but not executed; the setup scripts were not run.
 
 ## Slice 96
 - Ported the Agentic Ads Lab batch module (`src/agentic_ad_lab_batch.rs`):
