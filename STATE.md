@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 86)
+Updated: 2027-01-02 (latest 87)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 133541 lines in `rs-freebuff/src`.
+- Rust code size: 135196 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1282,6 +1282,22 @@ root and push that too. End commit messages with the Codebuff footer.
   tests for aliases, registry shape, label rules, targeting, billboard
   selection and description limits. Gaps: unit tests were compiled but not
   executed; the inline-ad-layout module is not ported yet.
+
+## Slice 87
+- More ads modules: ported organic PostHog link detection
+  (`src/organic_links.rs`), reward offer schema (`src/reward_offer.rs`),
+  generic setup invitation schema (`src/generic_setup_invitation.rs`), Gravity
+  relevancy threshold (`src/gravity_relevancy.rs`), waiting-room placement
+  visibility (`src/waiting_room_placements.rs`), ad trace context
+  (`src/trace_context.rs`), Gravity sidebar ids/assets/tracking checks
+  (`src/gravity_sidebar.rs`), partner keyword triggers and composer intent
+  slots (`src/partner_triggers.rs`), Gravity frame protocol helpers and click
+  gate (`src/gravity_frame.rs`), Gravity slugs and body limits
+  (`src/gravity_placement_slugs.rs`), and sponsor break events
+  (`src/sponsor_break_events.rs`). Added tests for links, schemas, privacy
+  context, slugs, frame messages and event payloads. Gaps: unit tests were
+  compiled but not executed; Gravity frame DOM wiring is not ported because the
+  UI layer is not present; the composer intent scheduler is not ported yet.
 
 ## Next slices
 1. Finish the remaining skill support modules and declarations.
