@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 106)
+Updated: 2027-01-02 (latest 107)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 155256 lines in `rs-freebuff/src`.
+- Rust code size: 155374 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,15 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 107
+- Added `SponsoredRun::undo` with the `SponsoredUndoOutcome` result in
+  `src/sponsored_run.rs`: blocks while the run is not settled, reads the last
+  run id and receipt ledger from disk, refuses missing or unchanged ledgers,
+  runs skip-not-clobber receipt undo, marks the snapshot undone only for the
+  same run with no skipped files, and builds the status message and
+  conversation brief. Added `last_run_read` to the run deps trait. Gap: no
+  tests for undo yet; settle and report outbox still open.
 
 ## Slice 106
 - Added `SponsoredRun::accept` to `src/sponsored_run.rs`: availability and
