@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 80)
+Updated: 2027-01-02 (latest 81)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 126528 lines in `rs-freebuff/src`.
+- Rust code size: 127427 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1206,12 +1206,22 @@ root and push that too. End commit messages with the Codebuff footer.
   stripping. Gaps: unit tests were compiled but not executed; no live prompt
   comparison against the TypeScript output was run.
 
+## Slice 81
+- Run links, skill delivery and run-spec client check
+  (`src/sponsored_run_links.rs`, `src/sponsored_skill_delivery.rs`,
+  `src/sponsored_run_spec_client.rs`): ported the one link resolver for the
+  sign-up link and declared key pages, server `resolvedLinks` parsing and
+  target matching, link guards with advertiser fallback, the skill delivery
+  path and delivered-skill checks, and the client run-spec check for the
+  funded Accept and stored specs. Added tests for click-id detection, guard
+  blocking, link resolution/parsing, credential resolution, delivery paths,
+  and spec acceptance/refusal cases. Gaps: unit tests were compiled but not
+  executed.
+
 ## Next slices
 1. Finish the remaining skill support modules and declarations.
 2. Port the run wiring that now has its dependencies in place:
-   `sponsored-run-links`, `sponsored-run-spec-client`,
-   `sponsored-skill-delivery`, `sponsored-skill-client-support` and
-   `sponsored-step-driver`.
+   `sponsored-skill-client-support` and `sponsored-step-driver`.
 3. Port the remaining standalone ads modules (`sponsored-conversion` is done;
    list the unported ones from `common/src/ads` before starting).
 4. Catalog apply/selection rules, model store and picker wiring, local
