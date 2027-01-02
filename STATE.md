@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 81)
+Updated: 2027-01-02 (latest 82)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 127427 lines in `rs-freebuff/src`.
+- Rust code size: 128163 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1218,10 +1218,19 @@ root and push that too. End commit messages with the Codebuff footer.
   and spec acceptance/refusal cases. Gaps: unit tests were compiled but not
   executed.
 
+## Slice 82
+- Sponsored skill client support (`src/sponsored_skill_client_support.rs`):
+  ported the client version floors, per-skill minimum client table, format 2,
+  `mcpServer`, `instantSetup`, fit versions and mobile fit route gates, the
+  run-spec and declared-install package gates, and the conversion client
+  refusal for Desktop builds. Added tests for floor checks, feature gates,
+  run-spec refusal, package floors, conversion gating, and header/fit helper
+  predicates. Gaps: unit tests were compiled but not executed.
+
 ## Next slices
 1. Finish the remaining skill support modules and declarations.
 2. Port the run wiring that now has its dependencies in place:
-   `sponsored-skill-client-support` and `sponsored-step-driver`.
+   `sponsored-step-driver`.
 3. Port the remaining standalone ads modules (`sponsored-conversion` is done;
    list the unported ones from `common/src/ads` before starting).
 4. Catalog apply/selection rules, model store and picker wiring, local
