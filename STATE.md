@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 111)
+Updated: 2027-01-02 (latest 112)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 156413 lines in `rs-freebuff/src`.
+- Rust code size: 156523 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,14 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 112
+- Added `SponsoredRun::step_driver` in `src/sponsored_run.rs`: drives the
+  shared step loop with an injected check context, resume callback and stop
+  test; applies the run's deadline and interruption stop rule, posts step
+  friction, updates the current step progress, stores the result for settle,
+  and maps step cards into the snapshot. Gaps: step check context construction
+  in the class and turn start remain open; no test for the driver yet.
 
 ## Slice 111
 - Added the real `DefaultSponsoredRunDeps` bundle in `src/sponsored_run.rs`
