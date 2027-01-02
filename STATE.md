@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 105)
+Updated: 2027-01-02 (latest 106)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 154937 lines in `rs-freebuff/src`.
+- Rust code size: 155256 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,19 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 106
+- Added `SponsoredRun::accept` to `src/sponsored_run.rs`: availability and
+  double-accept checks, prepared review binding, task identity and target
+  checks, pinned account email, accepting snapshot, funded accept retries with
+  the delay schedule, procedure hash check, run spec verification and skill
+  selection, advertiser link runtime inputs, receipt recorder creation, active
+  run state, last-run write, and the queued snapshot. Expanded the run deps
+  trait with accept, sleep, receipts, last-run write and account email, and
+  expanded the active state fields. Gaps: no tests for accept yet; the
+  spec-invalid path marks the snapshot failed locally but does not send the
+  upstream terminal report because `settle` and the report outbox are not
+  ported. Turn start, step driver, interrupt, undo and report retry remain.
 
 ## Slice 105
 - Began the `SponsoredRun` class in `src/sponsored_run.rs`: the
