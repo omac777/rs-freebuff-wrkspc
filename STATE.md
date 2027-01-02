@@ -1,6 +1,6 @@
 # Resume state
 
-Updated: 2027-01-02 (latest 97)
+Updated: 2027-01-02 (latest 98)
 
 ## Goal
 Rewrite the Freebuff CLI in Rust under `rs-freebuff/`. Use no other language
@@ -10,7 +10,7 @@ Do not run `rs-freebuff` or Freebuff. Only build, lint, and compile tests.
 ## Repository state
 - Workspace: `master` in sync with `origin/master`.
 - Submodule `rs-freebuff`: `master` in sync with `origin/master`.
-- Rust code size: 149763 lines in `rs-freebuff/src`.
+- Rust code size: 150353 lines in `rs-freebuff/src`.
 - All tests are compiled with `cargo test --no-run`. No test is executed.
 
 ## Checks
@@ -1316,6 +1316,16 @@ root and push that too. End commit messages with the Codebuff footer.
   uses character widths instead of full grapheme segmentation; the
   first-party transport does not set request keepalive. The composer intent
   scheduler uses Tokio timers and the GUI is not wired yet.
+
+## Slice 98
+- Ported the bench static oracle (`src/agentic_bench_oracle.rs`):
+  needed toolchains per route, packages and npm commands, static check
+  decidability over snapshots, repository facts over snapshot files, the
+  cell expectation label that combines the fit oracle and the real preflight
+  with fidelity mismatch notes, the run outcome type, refusal and graceful
+  cause lists and the pass predicate. Added compile-only tests for
+  toolchains, expectations and cell pass results. Gaps: tests were compiled
+  but not executed; the oracle was not run against real snapshots.
 
 ## Slice 97
 - Ported the bench environment axis (`src/agentic_bench_env.rs`):
